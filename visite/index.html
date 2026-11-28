@@ -22,7 +22,7 @@ button { cursor:pointer; touch-action:manipulation; }
 .hrow { display:flex; align-items:center; gap:10px; justify-content:space-between; }
 h1 { margin:0; font-family:var(--display); font-size:28px; line-height:1.05; }
 .who,.tabs { display:flex; background:var(--surface2); border-radius:999px; padding:3px; }
-.who button,.tabs button { flex:1; border:0; background:transparent; padding:8px 14px; border-radius:999px; font-size:14px; font-weight:600; color:var(--muted); }
+.who button,.tabs button { flex:1; border:0; background:transparent; padding:8px 6px; border-radius:999px; font-size:14px; font-weight:600; color:var(--muted); }
 .who button[aria-pressed="true"],.tabs button[aria-pressed="true"] { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
 .me { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-weight:700; color:var(--accent); flex:none; }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px; margin-top:10px; }
@@ -47,7 +47,7 @@ h1 { margin:0; font-family:var(--display); font-size:28px; line-height:1.05; }
 .sheet .in { background:var(--bg); width:100%; max-width:560px; max-height:94dvh; overflow:auto; border-radius:22px 22px 0 0; padding:16px 16px calc(24px + env(safe-area-inset-bottom)); }
 .sheet h2 { margin:0 0 6px; font-family:var(--display); font-size:22px; }
 label.f { display:block; font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin:12px 0 4px; }
-input[type=text],input[type=date],input[type=number],select,textarea { width:100%; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:10px 12px; }
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea { width:100%; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:10px 12px; }
 textarea { min-height:70px; resize:vertical; }
 .g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .g4 { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:6px; }
 .vrow { border:1px solid var(--line); border-radius:12px; padding:8px; margin-top:8px; background:var(--surface); }
@@ -71,6 +71,12 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
 .msg.u { align-self:flex-end; background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:4px; }
 .msg.a { align-self:flex-start; background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:4px; }
 .viewer { position:fixed; inset:0; z-index:40; background:#000; overflow:auto; display:grid; place-items:center; } .viewer img { max-width:none; width:100%; }
+.cal { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-top:8px; text-align:center; }
+.cw { font-size:11px; font-weight:700; color:var(--muted); padding:4px 0; }
+.cd { border:0; background:transparent; border-radius:10px; padding:6px 0 4px; font-size:14px; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:42px; }
+.cd.td { font-weight:800; color:var(--accent); } .cd.sel { background:var(--accent); color:var(--accent-ink); }
+.dots { display:flex; gap:2px; height:6px; } .dots i { width:6px; height:6px; border-radius:50%; background:#C2562B; } .dots i.F { background:#C04A72; }
+.cd.sel .dots i { background:var(--accent-ink); }
 .err { color:var(--bad); font-size:14px; margin-top:8px; }
 </style>
 </head>
@@ -79,7 +85,7 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
   <header class="hd">
     <div class="hrow"><h1>Visite</h1><button class="me" id="me" type="button" aria-label="Account">·</button></div>
     <div class="who" role="group" aria-label="Persona"><button type="button" data-w="R">Berto</button><button type="button" data-w="F">Pesca</button></div>
-    <div class="tabs" role="group" aria-label="Sezione"><button type="button" data-t="arch">Archivio</button><button type="button" data-t="trend">Andamento</button><button type="button" data-t="chat">✨ Chiedi</button></div>
+    <div class="tabs" role="group" aria-label="Sezione"><button type="button" data-t="arch">Archivio</button><button type="button" data-t="agenda">Agenda</button><button type="button" data-t="trend">Andamento</button><button type="button" data-t="chat">✨ Chiedi</button></div>
   </header>
   <main id="main"></main>
 </div>
@@ -105,7 +111,7 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
   function load() {
     try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
     if (!S || typeof S !== 'object') S = {};
-    S.v = 1; S.exams = S.exams || {}; S.chat = S.chat || { R: [], F: [] };
+    S.v = 1; S.exams = S.exams || {}; S.appts = S.appts || {}; S.chat = S.chat || { R: [], F: [] };
     if (!S.who) { try { var dd = JSON.parse(localStorage.getItem('dieta-pb-v3') || '{}'); S.who = dd.who === 'F' ? 'F' : 'R'; } catch (e) { S.who = 'R'; } }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -217,7 +223,7 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
     document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === ui.tab)); });
     try { $('#me').textContent = (parent.ARME && parent.ARME.acct && parent.ARME.acct.l) || '·'; } catch (e) {}
   }
-  function render() { paintHead(); ({ arch: rArch, trend: rTrend, chat: rChat })[ui.tab](); }
+  function render() { paintHead(); ({ arch: rArch, agenda: rAgenda, trend: rTrend, chat: rChat })[ui.tab](); }
 
   function upcoming(list) {
     var today = iso(), lim = iso(new Date(Date.now() + 45 * 864e5)), out = [];
@@ -296,6 +302,157 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
     runJob('ask', { who: NAME[who], q: q, today: iso(), history: hist, ctx: compact(who, 25) }).then(function (t) {
       S.chat[who] = S.chat[who].concat([{ r: 'a', t: t || '(nessuna risposta)' }]).slice(-40); save(); if (ui.tab === 'chat' && S.who === who) rChat();
     }, function (e) { if (ui.tab === 'chat' && S.who === who) { rChat(); $('#cst').className = 'err small'; $('#cst').textContent = nice(e); } });
+  }
+
+  /* ---------- agenda: appuntamenti salvati qui e su Google Calendar (promemoria 1 settimana, 1 giorno, 1 ora prima) ---------- */
+  var REM = [{ method: 'popup', minutes: 10080 }, { method: 'popup', minutes: 1440 }, { method: 'popup', minutes: 60 }];
+  var TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Europe/Rome';
+  function G() { try { return parent.ARME && parent.ARME.gcal && parent.ARME.cloud && parent.ARME.cloud.ok() ? parent.ARME.gcal : null; } catch (e) { return null; } }
+  /* va chiamata subito nel tocco: se il permesso di Google è scaduto apre la finestra di Google */
+  function ensureG() { var g = G(); if (!g) return Promise.reject(new Error('login')); return g.ok() ? Promise.resolve() : g.connect(); }
+  function gfetch(path, method, body) {
+    var g = G(); if (!g) return Promise.reject(new Error('login'));
+    return g.token().then(function (tok) {
+      return fetch('https://www.googleapis.com/calendar/v3/' + path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    }).then(function (r) {
+      if (r.status === 401) { g.forget(); throw new Error('gtoken'); }
+      if (r.status === 204) return null;
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error('google ' + r.status + ' ' + (j.error && j.error.message || '')); e.status = r.status; throw e; } return j; });
+    });
+  }
+  function gnice(e) {
+    var m = String(e && (e.code || e.message) || e);
+    if (/login/.test(m)) return 'Per Google Calendar devi essere collegato con il tuo account (menu Account).';
+    if (/gtoken/.test(m)) return 'Il permesso di Google è scaduto: tocca di nuovo e conferma.';
+    if (/popup-blocked/.test(m)) return 'Il browser ha bloccato la finestra di Google: consentila e riprova.';
+    if (/popup-closed|cancelled-popup/.test(m)) return 'Collegamento annullato.';
+    if (/user-mismatch/.test(m)) return 'Scegli lo stesso account Google con cui accedi all’app.';
+    if (/credential-already-in-use/.test(m)) return 'Questo account Google è già usato da un altro utente dell’app.';
+    if (/google 403/.test(m)) return 'Google non permette l’accesso al calendario: va attivata la Google Calendar API nel progetto (vedi README).';
+    if (/google 404/.test(m)) return 'Calendario non trovato: scegline un altro.';
+    return 'Google Calendar non ha risposto: ' + clip(m, 120);
+  }
+  function loadCals() {
+    return gfetch('users/me/calendarList?minAccessRole=writer').then(function (j) {
+      S.gcals = (j.items || []).map(function (c) { return { id: c.id, n: c.primary ? 'Privato (' + (c.summaryOverride || c.summary) + ')' : (c.summaryOverride || c.summary) }; });
+      save(); return S.gcals;
+    });
+  }
+  function appts() { return Object.keys(S.appts).map(function (k) { return S.appts[k]; }).filter(function (a) { return !a.del; }).sort(function (a, b) { return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); }); }
+  function pad(n) { return ('0' + n).slice(-2); }
+  function localStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00'; }
+  function startOf(a) { return new Date(a.date + 'T' + (a.time || '00:00') + ':00'); }
+  function endOf(a) { return new Date(startOf(a).getTime() + (a.dur || 60) * 60000); }
+  function evBody(a) {
+    var b = { summary: '🩺 ' + (a.tipo || 'Visita') + ' · ' + NAME[a.who], location: a.luogo || '', description: (a.note ? a.note + '\n\n' : '') + 'Salvato da Vitatracker',
+      reminders: { useDefault: false, overrides: REM }, extendedProperties: { private: { vitatracker: a.id } } };
+    if (a.time) { b.start = { dateTime: localStr(startOf(a)), timeZone: TZ }; b.end = { dateTime: localStr(endOf(a)), timeZone: TZ }; }
+    else { var n = new Date(a.date + 'T12:00:00'); n.setDate(n.getDate() + 1); b.start = { date: a.date }; b.end = { date: iso(n) }; }
+    return b;
+  }
+  function pushEvent(a) {
+    var enc = encodeURIComponent, old = a.gcalOn && a.gev ? { c: a.gcalOn, id: a.gev } : null;
+    var step = old && old.c !== a.cal ? gfetch('calendars/' + enc(old.c) + '/events/' + enc(old.id), 'DELETE').catch(function () {}).then(function () { a.gev = ''; a.gcalOn = ''; }) : Promise.resolve();
+    return step.then(function () {
+      if (!a.cal) return null;
+      if (a.gev) return gfetch('calendars/' + enc(a.cal) + '/events/' + enc(a.gev), 'PATCH', evBody(a)).catch(function (e) { if (e.status === 404 || e.status === 410) return gfetch('calendars/' + enc(a.cal) + '/events', 'POST', evBody(a)); throw e; });
+      return gfetch('calendars/' + enc(a.cal) + '/events', 'POST', evBody(a));
+    }).then(function (ev) { if (ev) { a.gev = ev.id; a.gcalOn = a.cal; a.glink = ev.htmlLink || ''; } else if (!a.cal) { a.gev = ''; a.gcalOn = ''; a.glink = ''; } });
+  }
+  function icsEsc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/[,;]/g, function (c) { return '\\' + c; }).replace(/\n/g, '\\n'); }
+  function ics(a) {
+    var f = function (d) { return localStr(d).replace(/[-:]/g, '').slice(0, 15); }, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vitatracker//IT', 'BEGIN:VEVENT', 'UID:' + a.id + '@vitatracker',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'];
+    if (a.time) L.push('DTSTART:' + f(startOf(a)), 'DTEND:' + f(endOf(a))); else { var n = new Date(a.date + 'T12:00:00'); n.setDate(n.getDate() + 1); L.push('DTSTART;VALUE=DATE:' + a.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + iso(n).replace(/-/g, '')); }
+    L.push('SUMMARY:' + icsEsc('🩺 ' + (a.tipo || 'Visita') + ' · ' + NAME[a.who]));
+    if (a.luogo) L.push('LOCATION:' + icsEsc(a.luogo)); if (a.note) L.push('DESCRIPTION:' + icsEsc(a.note));
+    ['-P7D', '-P1D', '-PT1H'].forEach(function (t) { L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(a.tipo || 'Visita'), 'TRIGGER:' + t, 'END:VALARM'); });
+    L.push('END:VEVENT', 'END:VCALENDAR');
+    var el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar' })); el.download = 'visita-' + a.date + '.ics'; document.body.appendChild(el); el.click(); el.remove();
+  }
+  function when(a) {
+    var d = Math.round((new Date(a.date + 'T12:00:00') - new Date(iso() + 'T12:00:00')) / 864e5);
+    return d === 0 ? 'oggi' : d === 1 ? 'domani' : d > 1 ? 'tra ' + d + ' giorni' : d === -1 ? 'ieri' : (-d) + ' giorni fa';
+  }
+  function apptRow(a) {
+    return '<button class="ex" type="button" data-ap="' + a.id + '"><span class="d">' + fdate(a.date) + (a.time ? ' · ' + a.time : '') + ' · ' + when(a) + '</span><b>' + esc(a.tipo || 'Visita') + '</b>' +
+      '<p>' + esc([NAME[a.who], a.luogo].filter(Boolean).join(' · ')) + '</p><div style="margin-top:6px"><span class="tag" style="background:' + (a.who === 'F' ? '#F5D3DF;color:#8E2A50' : '#F4DCCD;color:#8A3A16') + '">' + NAME[a.who] + '</span>' +
+      (a.gev ? '<span class="tag ok">✓ Google Calendar</span>' : a.cal ? '<span class="tag bad">non ancora su Google</span>' : '<span class="tag">solo app</span>') + '</div></button>';
+  }
+  function rAgenda() {
+    var g = G(), on = g && g.ok(), all = appts(), today = iso(), h = '';
+    var m = ui.month || today.slice(0, 7), y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1, first = new Date(y, mo, 1), off = (first.getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+    h += '<div class="card" style="padding:10px 12px"><div class="row" style="justify-content:space-between"><span class="small">' + (!g ? '📅 Google Calendar: accedi con il tuo account per collegarlo' : on ? '📅 Google Calendar collegato' : '📅 Google Calendar ' + (S.gcals && S.gcals.length ? 'da riconfermare' : 'non collegato')) + '</span>' +
+      (g && !on ? '<button class="btn sec" type="button" id="gconn" style="padding:8px 12px">' + (S.gcals && S.gcals.length ? 'Riconferma' : 'Collega') + '</button>' : '') + '</div><div id="gst" class="small"></div></div>';
+    h += '<button class="btn" type="button" id="anew" style="width:100%;margin-top:10px">+ Nuovo appuntamento</button>';
+    /* esami con un controllo indicato e nessun appuntamento */
+    exams(S.who).filter(function (e) { return e.prossimo && !all.some(function (a) { return a.from === e.id; }) && !exams(S.who).some(function (o) { return o !== e && o.cat === e.cat && String(o.date) > String(e.date); }); }).slice(0, 3).forEach(function (e) {
+      h += '<div class="alert row" style="justify-content:space-between"><span>📌 Da prenotare: <b>' + esc(e.tipo) + '</b> entro il ' + fdate(e.prossimo) + '</span><button class="btn sec" type="button" data-fix="' + e.id + '" style="padding:6px 10px">Fissa</button></div>';
+    });
+    var by = {}; all.forEach(function (a) { (by[a.date] = by[a.date] || []).push(a); });
+    h += '<div class="card"><div class="row" style="justify-content:space-between"><button class="chip" type="button" data-mon="-1" aria-label="Mese precedente">‹</button><b>' + first.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) + '</b><button class="chip" type="button" data-mon="1" aria-label="Mese successivo">›</button></div><div class="cal">' +
+      ['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(function (d) { return '<span class="cw">' + d + '</span>'; }).join('');
+    for (var i = 0; i < off; i++) h += '<span></span>';
+    for (var d = 1; d <= days; d++) {
+      var k = y + '-' + pad(mo + 1) + '-' + pad(d), L = by[k] || [];
+      h += '<button type="button" class="cd' + (k === today ? ' td' : '') + (k === ui.day ? ' sel' : '') + '" data-day="' + k + '">' + d + '<span class="dots">' + L.slice(0, 3).map(function (a) { return '<i class="' + a.who + '"></i>'; }).join('') + '</span></button>';
+    }
+    h += '</div></div>';
+    if (ui.day) {
+      var D = by[ui.day] || [];
+      h += '<div class="sec-h">' + fdate(ui.day) + '</div>' + (D.length ? D.map(apptRow).join('') : '<p class="muted small">Nessun appuntamento.</p>') + '<button class="btn sec" type="button" data-newon="' + ui.day + '" style="width:100%;margin-top:8px">+ Appuntamento il ' + fdate(ui.day) + '</button>';
+    } else {
+      var up = all.filter(function (a) { return a.date >= today; }), past = all.filter(function (a) { return a.date < today; }).reverse().slice(0, 8);
+      h += '<div class="sec-h">In arrivo</div>' + (up.length ? up.map(apptRow).join('') : '<p class="muted small">Nessun appuntamento in arrivo.</p>');
+      if (past.length) h += '<div class="sec-h">Passati</div>' + past.map(apptRow).join('');
+    }
+    $('#main').innerHTML = h;
+  }
+  function apptSheet(a) {
+    draft = a; var cals = S.gcals || [], g = G();
+    var opts = '<option value="">Solo nell’app</option>' + cals.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === a.cal ? ' selected' : '') + '>' + esc(c.n) + '</option>'; }).join('');
+    var tipi = ['Esami del sangue', 'Visita medica', 'Visita specialistica', 'Ecografia', 'Dentista', 'Oculista', 'Dermatologo', 'Cardiologo', 'Ginecologo', 'Fisioterapia'];
+    var isNew = !S.appts[a.id];
+    sheet('<h2>' + (isNew ? 'Nuovo appuntamento' : 'Appuntamento') + '</h2>' +
+      '<label class="f">Di chi è</label><div class="who" id="fwho"><button type="button" data-w="R" aria-pressed="' + (a.who === 'R') + '">Berto</button><button type="button" data-w="F" aria-pressed="' + (a.who === 'F') + '">Pesca</button></div>' +
+      '<label class="f" for="atipo">Cosa</label><input type="text" id="atipo" list="atipi" value="' + esc(a.tipo || '') + '" placeholder="Es. Visita cardiologica"><datalist id="atipi">' + tipi.map(function (t) { return '<option value="' + t + '">'; }).join('') + '</datalist>' +
+      '<div class="g2"><div><label class="f" for="adate">Giorno</label><input type="date" id="adate" value="' + esc(a.date || '') + '"></div><div><label class="f" for="atime">Ora</label><input type="time" id="atime" value="' + esc(a.time || '') + '"></div></div>' +
+      '<div class="g2"><div><label class="f" for="adur">Durata</label><select id="adur">' + [30, 45, 60, 90, 120].map(function (m) { return '<option value="' + m + '"' + (m === (a.dur || 60) ? ' selected' : '') + '>' + (m < 60 ? m + ' min' : (m / 60) + (m === 60 ? ' ora' : ' ore')) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="f" for="acal">Calendario</label><select id="acal">' + opts + '</select></div></div>' +
+      (g && !cals.length ? '<p class="small muted">Per scegliere il calendario privato o Famiglia collega prima Google Calendar dall’agenda.</p>' : '') +
+      '<label class="f" for="aluogo">Dove</label><input type="text" id="aluogo" value="' + esc(a.luogo || '') + '" placeholder="Studio, ospedale, indirizzo">' +
+      '<label class="f" for="anote">Note</label><textarea id="anote" placeholder="Es. a digiuno, portare gli esami precedenti">' + esc(a.note || '') + '</textarea>' +
+      '<p class="small muted">🔔 Promemoria: una settimana, un giorno e un’ora prima' + (a.time ? '' : ' (senza ora conta dalla mezzanotte)') + '.</p>' +
+      '<div id="ast"></div><div class="row" style="margin-top:12px"><button class="btn fl" type="button" id="asave">Salva</button><button class="btn sec fl" type="button" data-close>Annulla</button></div>' +
+      (isNew ? '' : '<div class="row" style="margin-top:8px"><button class="btn sec fl" type="button" id="aref">📷 Aggiungi il referto</button><button class="btn sec fl" type="button" id="aics">⬇︎ File .ics</button></div>' +
+        (a.glink ? '<div class="row" style="margin-top:8px"><a class="btn sec fl" style="text-align:center;text-decoration:none" href="' + esc(a.glink) + '" target="_blank" rel="noopener">Apri in Google Calendar</a></div>' : '') +
+        '<div class="row" style="margin-top:8px"><button class="btn bad fl" type="button" id="adel">Elimina</button></div>'));
+  }
+  function readAppt() {
+    var a = draft, ps = document.querySelector('#fwho button[aria-pressed="true"]');
+    if (ps) a.who = ps.dataset.w; a.tipo = $('#atipo').value.trim(); a.date = $('#adate').value; a.time = $('#atime').value; a.dur = +$('#adur').value || 60;
+    a.cal = $('#acal').value; a.luogo = $('#aluogo').value.trim(); a.note = $('#anote').value.trim(); a.updated = Date.now();
+    if (a.cal) S.lastCal = a.cal; return a;
+  }
+  function saveAppt() {
+    var a = readAppt(), st = $('#ast');
+    if (!a.date) { st.innerHTML = '<p class="err">Scegli il giorno.</p>'; return; }
+    var pre = a.cal || a.gev ? ensureG() : Promise.resolve();
+    st.innerHTML = a.cal ? '<p><span class="sp"></span>Salvo su Google Calendar…</p>' : '';
+    S.appts[a.id] = a; save();
+    pre.then(function () { return a.cal || a.gev ? pushEvent(a) : null; }).then(function () {
+      S.appts[a.id] = a; save(); closeSheet(); ui.tab = 'agenda'; ui.day = ''; ui.month = a.date.slice(0, 7); render();
+      if (!a.cal && !G()) { /* senza Google: file .ics con gli stessi promemoria per il calendario del telefono */ ics(a); }
+    }, function (e) { save(); var s = $('#ast'); if (s) s.innerHTML = '<p class="err">Salvato nell’app, ma non su Google: ' + esc(gnice(e)) + '</p>'; });
+  }
+  function delAppt() {
+    var a = S.appts[ui.ap]; if (!a || !confirm('Eliminare questo appuntamento' + (a.gev ? ' anche da Google Calendar' : '') + '?')) return;
+    var pre = a.gev ? ensureG().then(function () { return gfetch('calendars/' + encodeURIComponent(a.gcalOn) + '/events/' + encodeURIComponent(a.gev), 'DELETE').catch(function (e) { if (e.status !== 404 && e.status !== 410) throw e; }); }) : Promise.resolve();
+    pre.then(function () { a.del = 1; a.updated = Date.now(); save(); closeSheet(); render(); }, function (e) { var s = $('#ast'); if (s) s.innerHTML = '<p class="err">' + esc(gnice(e)) + '</p>'; });
+  }
+  function newAppt(o) {
+    var a = { id: rid(), who: S.who, date: '', time: '09:00', dur: 60, cal: S.lastCal && (S.gcals || []).some(function (c) { return c.id === S.lastCal; }) ? S.lastCal : '', created: Date.now() };
+    for (var k in o) a[k] = o[k]; ui.ap = a.id; apptSheet(a);
   }
 
   /* ---------- fogli ---------- */
@@ -385,7 +542,7 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
       (rows ? '<div class="sec-h">Valori</div><table class="vt">' + rows + '</table>' : '') +
       (e.conclusioni ? '<div class="sec-h">Conclusioni</div><p style="margin:4px 0">' + esc(e.conclusioni) + '</p>' : '') +
       ((e.indicazioni || []).length ? '<div class="sec-h">Indicazioni</div>' + li(e.indicazioni) : '') +
-      (e.prossimo ? '<div class="sec-h">Prossimo controllo</div><p style="margin:4px 0">📅 ' + fdate(e.prossimo) + '</p>' : '') +
+      (e.prossimo ? '<div class="sec-h">Prossimo controllo</div><p style="margin:4px 0">📅 entro il ' + fdate(e.prossimo) + '</p><button class="btn sec" type="button" data-fix="' + e.id + '">Fissa l’appuntamento</button>' : '') +
       ((e.domande || []).length ? '<div class="sec-h">Da chiedere al medico</div>' + li(e.domande) : '') +
       ((e.imgs || []).length ? '<div class="sec-h">Foto</div><div class="thumbs">' + e.imgs.map(function (i) { return '<div class="t"><img data-img="' + i + '" data-view="' + i + '" alt="" style="cursor:zoom-in"></div>'; }).join('') + '</div>' : '') +
       '<p class="small muted" style="margin-top:14px">Riassunto e confronto sono di Claude: non sono un parere medico.</p>' +
@@ -415,6 +572,17 @@ ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
   document.addEventListener('click', function (ev) {
     var t = ev.target, b;
     if (t.closest('[data-close]') || t.id === 'sheet') return closeSheet();
+    if (t.id === 'gconn') { ensureG().then(loadCals).then(render, function (e) { var s = $('#gst'); if (s) s.innerHTML = '<p class="err">' + esc(gnice(e)) + '</p>'; }); return; }
+    if (t.id === 'anew') return newAppt({});
+    if ((b = t.closest('[data-newon]'))) return newAppt({ date: b.dataset.newon });
+    if ((b = t.closest('[data-fix]'))) { var fe = S.exams[b.dataset.fix]; return newAppt({ who: fe.who, tipo: fe.tipo, from: fe.id, date: fe.prossimo >= iso() ? fe.prossimo : '' }); }
+    if ((b = t.closest('[data-mon]'))) { var mm = (ui.month || iso().slice(0, 7)).split('-').map(Number), nd = new Date(mm[0], mm[1] - 1 + Number(b.dataset.mon), 1); ui.month = nd.getFullYear() + '-' + pad(nd.getMonth() + 1); ui.day = ''; return render(); }
+    if ((b = t.closest('.cd[data-day]'))) { ui.day = ui.day === b.dataset.day ? '' : b.dataset.day; return render(); }
+    if ((b = t.closest('[data-ap]'))) { ui.ap = b.dataset.ap; return apptSheet(JSON.parse(JSON.stringify(S.appts[ui.ap]))); }
+    if (t.id === 'asave') return saveAppt();
+    if (t.id === 'adel') return delAppt();
+    if (t.id === 'aics') return ics(S.appts[ui.ap]);
+    if (t.id === 'aref') { var ra = S.appts[ui.ap]; S.who = ra.who; save(); closeSheet(); ui.tab = 'arch'; render(); return pick('start'); }
     if ((b = t.closest('.who button[data-w]')) && !t.closest('#sheet')) { S.who = b.dataset.w; ui.cat = ''; save(); return render(); }
     if ((b = t.closest('#fwho button'))) { document.querySelectorAll('#fwho button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); return; }
     if ((b = t.closest('.tabs button'))) { ui.tab = b.dataset.t; return render(); }

@@ -322,7 +322,7 @@ iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; bac
   $('#sOut').addEventListener('click', function () {
     if (!fbAuth) return;
     syncNow(false).then(function () { return fbAuth.signOut(); }).then(function () {
-      Object.keys(KEYS).forEach(function (k) { try { localStorage.removeItem(KEYS[k]); } catch (e) {} }); meta = {}; saveMeta(); try { indexedDB.deleteDatabase('vitatracker'); } catch (e) {} location.hash = ''; location.reload();
+      Object.keys(KEYS).forEach(function (k) { try { localStorage.removeItem(KEYS[k]); } catch (e) {} }); meta = {}; saveMeta(); try { indexedDB.deleteDatabase('vitatracker'); localStorage.removeItem('vt-gcal'); } catch (e) {} location.hash = ''; location.reload();
     });
   });
   $('#sExp').addEventListener('click', function () {
@@ -407,6 +407,27 @@ iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; bac
       return u.getIdToken().then(function (tok) {
         return fetch('/api/referto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ uid: u.uid, token: tok, job: job }) });
       }).then(function (r) { if (!r.ok) throw new Error('funzione non attiva su Netlify (errore ' + r.status + ')'); });
+    }
+  };
+
+  /* ---------- Google Calendar per l'agenda delle visite ----------
+     Il permesso (token di Google, dura un'ora) si chiede con la stessa finestra dell'accesso Google;
+     se l'account è con email e password, Google viene collegato come secondo metodo di accesso. */
+  var GK = 'vt-gcal', GT = parse(ls(GK) || 'null');
+  ARME.gcal = {
+    ok: function () { return !!(GT && GT.t && GT.exp > Date.now() + 60000); },
+    token: function () { return ARME.gcal.ok() ? Promise.resolve(GT.t) : Promise.reject(new Error('gtoken')); },
+    forget: function () { GT = null; try { localStorage.removeItem(GK); } catch (e) {} },
+    connect: function () {
+      var u = fbAuth && fbAuth.currentUser; if (!u) return Promise.reject(new Error('login'));
+      var pr = new firebase.auth.GoogleAuthProvider();
+      pr.addScope('https://www.googleapis.com/auth/calendar.events'); pr.addScope('https://www.googleapis.com/auth/calendar.readonly');
+      var hasG = (u.providerData || []).some(function (p) { return p && p.providerId === 'google.com'; });
+      if (hasG && u.email) pr.setCustomParameters({ login_hint: u.email });
+      return (hasG ? u.reauthenticateWithPopup(pr) : u.linkWithPopup(pr)).then(function (r) {
+        var t = r && r.credential && r.credential.accessToken; if (!t) throw new Error('Google non ha dato il permesso');
+        GT = { t: t, exp: Date.now() + 55 * 60000 }; lsSet(GK, JSON.stringify(GT)); return t;
+      });
     }
   };
 

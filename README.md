@@ -36,3 +36,13 @@ Le foto degli esercizi nuovi (chest press, panca inclinata manubri, rotazioni es
 - Il confronto usa gli esami precedenti della stessa persona (solo i dati, non le foto). “Andamento” mette in fila i valori numerici con lo stesso nome; “Chiedi” fa domande sullo storico.
 - Variabili d'ambiente su Netlify: `ANTHROPIC_API_KEY` (segreta, da console.anthropic.com: è a consumo, separata dall'abbonamento Claude), facoltativa `ANTHROPIC_MODEL` (predefinito `claude-sonnet-5-5`).
 - Le foto e i dati delle visite passano dall'API di Anthropic solo quando premi “Leggi con Claude”, “Confronta” o fai una domanda. Claude non è un medico: l'app lo ricorda in ogni scheda.
+
+## Agenda e Google Calendar
+
+- In Visite → Agenda: appuntamenti di Berto e Pesca, calendario del mese, “da prenotare” dai controlli indicati nei referti, “Aggiungi il referto” dopo la visita.
+- “Collega” chiede a Google il permesso per il calendario (stessa finestra dell'accesso Google; con email e password l'account Google viene collegato). Si sceglie il calendario per ogni appuntamento: privato, Famiglia o un altro in cui puoi scrivere.
+- Ogni evento ha i promemoria a 1 settimana, 1 giorno e 1 ora prima: le notifiche le manda Google Calendar sul telefono. Le modifiche e le cancellazioni fatte nell'app aggiornano l'evento.
+- Il permesso di Google dura un'ora: dopo, al salvataggio si riapre la finestra di Google per confermare.
+- Senza Google: “File .ics” crea l'evento con gli stessi tre promemoria per il calendario del telefono.
+- **Da fare una volta** nella Google Cloud Console del progetto `sitoberto-85f50`: attivare la **Google Calendar API**. Al primo collegamento Google può mostrare “app non verificata”: per uso personale si va avanti con Avanzate → Vai a…
+- I promemoria degli eventi valgono per chi li crea; chi condivide il calendario Famiglia riceve le notifiche predefinite di quel calendario (in Google Calendar → Impostazioni → Famiglia → Notifiche evento si possono mettere le stesse tre).
