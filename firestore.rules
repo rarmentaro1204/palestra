@@ -1,9 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Ogni utente legge e scrive solo il proprio stato (dieta e palestra).
+    // Ogni utente legge e scrive solo i propri dati.
+    // state: dieta, palestra e visite (testo JSON sincronizzato dall'app)
     match /users/{uid}/state/{key} {
-      allow read, write: if request.auth != null && request.auth.uid == uid && key in ['diet', 'gym'];
+      allow read, write: if request.auth != null && request.auth.uid == uid && key in ['diet', 'gym', 'visite'];
+    }
+    // referti: foto compresse dei referti · jobs: richieste a Claude e risposte (cancellate a lavoro finito)
+    match /users/{uid}/{coll}/{id} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && coll in ['referti', 'jobs'];
     }
   }
 }

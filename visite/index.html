@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Visite · Vitatracker</title>
+<style>
+:root { --bg:#F6F1E9; --surface:#FFFDF9; --surface2:#EFE8DC; --ink:#23201B; --muted:#6E665A; --line:#E3DACB; --accent:#C2562B; --accent-ink:#fff; --ok:#3B7A57; --bad:#A33A1C; --warn-bg:#FBEBD9;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --display:'Fraunces',Georgia,serif; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#171512; --surface:#211E1A; --surface2:#2B2722; --ink:#F2ECE2; --muted:#A79E90; --line:#37322B; --accent:#E07A4F; --accent-ink:#1C0D03; --ok:#6DBB8C; --bad:#F08B6A; --warn-bg:#33271B; color-scheme:dark; } }
+:root.pesca { --bg:#FBEFF2; --surface:#FFFAFB; --surface2:#F5E2E8; --ink:#2B1F23; --muted:#7C6369; --line:#EDD4DB; --accent:#C04A72; --warn-bg:#F9E3EA; }
+@media (prefers-color-scheme: dark) { :root.pesca:not([data-theme="light"]) { --bg:#1B1316; --surface:#251B1F; --surface2:#302328; --ink:#F5E9ED; --muted:#B39CA4; --line:#3D2C33; --accent:#E688A8; --warn-bg:#3A222B; } }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+html,body { margin:0; min-height:100%; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.4; }
+body { padding:0 max(14px,env(safe-area-inset-left)) 28px max(14px,env(safe-area-inset-right)); }
+button,input,select,textarea { font:inherit; color:inherit; }
+button { cursor:pointer; touch-action:manipulation; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.wrap { max-width:560px; margin:0 auto; }
+.hd { position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 0 8px; display:flex; flex-direction:column; gap:10px; }
+.hrow { display:flex; align-items:center; gap:10px; justify-content:space-between; }
+h1 { margin:0; font-family:var(--display); font-size:28px; line-height:1.05; }
+.who,.tabs { display:flex; background:var(--surface2); border-radius:999px; padding:3px; }
+.who button,.tabs button { flex:1; border:0; background:transparent; padding:8px 14px; border-radius:999px; font-size:14px; font-weight:600; color:var(--muted); }
+.who button[aria-pressed="true"],.tabs button[aria-pressed="true"] { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.me { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-weight:700; color:var(--accent); flex:none; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px; margin-top:10px; }
+.row { display:flex; gap:10px; align-items:center; }
+.btn { border:0; border-radius:14px; padding:13px 14px; font-weight:700; background:var(--accent); color:var(--accent-ink); }
+.btn.sec { background:var(--surface2); color:var(--ink); }
+.btn.bad { background:transparent; color:var(--bad); border:1px solid var(--line); }
+.btn[disabled] { opacity:.5; }
+.btn.fl { flex:1; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.chips { display:flex; gap:6px; overflow-x:auto; padding:2px 0 4px; scrollbar-width:none; }
+.chip { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; white-space:nowrap; color:var(--muted); flex:none; }
+.chip[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.ex { display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:16px; padding:12px 14px; margin-top:8px; }
+.ex b { display:block; font-size:16px; } .ex .d { font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.03em; text-transform:uppercase; }
+.ex p { margin:4px 0 0; font-size:14px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.tag { display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; background:var(--surface2); color:var(--muted); margin-right:4px; }
+.tag.bad { background:var(--warn-bg); color:var(--bad); } .tag.ok { color:var(--ok); }
+.alert { border-radius:14px; background:var(--warn-bg); padding:10px 12px; font-size:14px; margin-top:10px; }
+.empty { text-align:center; padding:34px 10px; color:var(--muted); }
+.sheet { position:fixed; inset:0; z-index:20; background:rgba(20,15,10,.5); display:flex; align-items:flex-end; justify-content:center; }
+.sheet .in { background:var(--bg); width:100%; max-width:560px; max-height:94dvh; overflow:auto; border-radius:22px 22px 0 0; padding:16px 16px calc(24px + env(safe-area-inset-bottom)); }
+.sheet h2 { margin:0 0 6px; font-family:var(--display); font-size:22px; }
+label.f { display:block; font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin:12px 0 4px; }
+input[type=text],input[type=date],input[type=number],select,textarea { width:100%; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:10px 12px; }
+textarea { min-height:70px; resize:vertical; }
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .g4 { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:6px; }
+.vrow { border:1px solid var(--line); border-radius:12px; padding:8px; margin-top:8px; background:var(--surface); }
+.vrow input { padding:8px; }
+.vrow .x { float:right; border:0; background:none; color:var(--bad); font-size:13px; font-weight:700; }
+.thumbs { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.thumbs .t { position:relative; width:84px; height:84px; border-radius:12px; overflow:hidden; background:var(--surface2); border:1px solid var(--line); }
+.thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumbs .t button.rm { position:absolute; top:3px; right:3px; width:24px; height:24px; border-radius:50%; border:0; background:rgba(0,0,0,.6); color:#fff; font-size:14px; line-height:1; }
+.add { width:84px; height:84px; border-radius:12px; border:2px dashed var(--line); background:transparent; color:var(--muted); font-size:13px; font-weight:600; }
+.vt { width:100%; border-collapse:collapse; font-size:14px; } .vt td { padding:7px 4px; border-bottom:1px solid var(--line); vertical-align:top; } .vt td:last-child { text-align:right; white-space:nowrap; }
+.v-alto,.v-basso,.v-fuori_range { color:var(--bad); font-weight:700; } .v-nella_norma { color:var(--ok); }
+.sec-h { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:16px 0 4px; }
+ul.l { margin:4px 0; padding-left:20px; } ul.l li { margin:3px 0; }
+.box { border-left:4px solid var(--accent); background:var(--surface); border-radius:6px 14px 14px 6px; padding:10px 12px; margin-top:6px; font-size:14px; white-space:pre-wrap; }
+.sp { display:inline-block; width:18px; height:18px; border:3px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:r 0.9s linear infinite; vertical-align:-3px; margin-right:8px; } @keyframes r { to { transform:rotate(360deg); } }
+.tr { display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 12px; margin-top:8px; }
+.tr .top { display:flex; justify-content:space-between; gap:8px; align-items:center; } .tr .hist { margin-top:8px; font-size:13px; color:var(--muted); }
+.chat { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.msg { max-width:88%; padding:10px 12px; border-radius:16px; white-space:pre-wrap; font-size:15px; }
+.msg.u { align-self:flex-end; background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:4px; }
+.msg.a { align-self:flex-start; background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:4px; }
+.viewer { position:fixed; inset:0; z-index:40; background:#000; overflow:auto; display:grid; place-items:center; } .viewer img { max-width:none; width:100%; }
+.err { color:var(--bad); font-size:14px; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="hrow"><h1>Visite</h1><button class="me" id="me" type="button" aria-label="Account">·</button></div>
+    <div class="who" role="group" aria-label="Persona"><button type="button" data-w="R">Berto</button><button type="button" data-w="F">Pesca</button></div>
+    <div class="tabs" role="group" aria-label="Sezione"><button type="button" data-t="arch">Archivio</button><button type="button" data-t="trend">Andamento</button><button type="button" data-t="chat">✨ Chiedi</button></div>
+  </header>
+  <main id="main"></main>
+</div>
+<div class="sheet" id="sheet" hidden><div class="in" id="sin" role="dialog" aria-modal="true"></div></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'vitatracker-visite-v1', NAME = { R: 'Berto', F: 'Pesca' };
+  var CATS = [['sangue', '🩸 Sangue'], ['urine', '💧 Urine'], ['cuore', '❤️ Cuore'], ['imaging', '🩻 Ecografie e imaging'], ['visita', '🩺 Visita'], ['pelle', '🧴 Pelle'], ['denti', '🦷 Denti'], ['vista', '👁 Vista'], ['altro', '📄 Altro']];
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clip(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n) + '…' : s; }
+  function iso(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fdate(s) { if (!s) return 'senza data'; var d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function rid() { var a = new Uint8Array(9); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function num(v) { if (v === '' || v == null) return null; var n = Number(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function catName(c) { var f = CATS.filter(function (x) { return x[0] === c; })[0]; return f ? f[1] : '📄 Altro'; }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+  /* ---------- stato (sincronizzato dall'app: gli esami sono un oggetto id → esame, la cancellazione è un segno "del") ---------- */
+  var S;
+  function load() {
+    try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
+    if (!S || typeof S !== 'object') S = {};
+    S.v = 1; S.exams = S.exams || {}; S.chat = S.chat || { R: [], F: [] };
+    if (!S.who) { try { var dd = JSON.parse(localStorage.getItem('dieta-pb-v3') || '{}'); S.who = dd.who === 'F' ? 'F' : 'R'; } catch (e) { S.who = 'R'; } }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  load();
+  var ui = { tab: 'arch', cat: '', open: null };
+
+  function exams(who) { return Object.keys(S.exams).map(function (k) { return S.exams[k]; }).filter(function (e) { return !e.del && e.who === who; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || (b.created || 0) - (a.created || 0); }); }
+  function stato(v) {
+    if (v.valore == null || isNaN(v.valore)) return v.stato || 'n/d';
+    if (v.rif_min != null && v.valore < v.rif_min) return 'basso';
+    if (v.rif_max != null && v.valore > v.rif_max) return 'alto';
+    if (v.rif_min != null || v.rif_max != null) return 'nella_norma';
+    return v.stato || 'n/d';
+  }
+  function flagged(e) { return (e.valori || []).filter(function (v) { return /^(alto|basso|fuori_range)$/.test(stato(v)); }); }
+  function vshow(v) { return (v.valore != null ? String(v.valore) : (v.testo || '—')) + (v.unita && v.valore != null ? ' ' + v.unita : ''); }
+
+  /* ---------- foto: locale (IndexedDB) + copia su Firestore per l'analisi e per gli altri dispositivi ---------- */
+  var mem = {}, upl = {};
+  function upload(id, url) {
+    var c = CL(); if (!c) return Promise.reject(new Error('login'));
+    if (!upl[id]) upl[id] = c.set('referti', id, { b64: url.split(',')[1], mime: 'image/jpeg', ts: Date.now() }).catch(function (e) { delete upl[id]; throw e; });
+    return upl[id];
+  }
+  /* un solo collegamento, con limite di tempo: in alcuni browser (navigazione privata) IndexedDB non risponde mai */
+  var _db = null;
+  function idb() {
+    return _db || (_db = new Promise(function (res, rej) {
+      var to = setTimeout(function () { rej(new Error('idb')); }, 1500);
+      try { var r = indexedDB.open('vitatracker', 1); r.onupgradeneeded = function () { r.result.createObjectStore('img'); }; r.onsuccess = function () { clearTimeout(to); res(r.result); }; r.onerror = function () { clearTimeout(to); rej(r.error); }; } catch (e) { clearTimeout(to); rej(e); }
+    }));
+  }
+  function imgPut(id, url) { mem[id] = url; return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction('img', 'readwrite'); t.objectStore('img').put(url, id); t.oncomplete = res; t.onerror = res; }); }).catch(function () {}); }
+  function imgGetLocal(id) { if (mem[id]) return Promise.resolve(mem[id]); return idb().then(function (db) { return new Promise(function (res) { var q = db.transaction('img').objectStore('img').get(id); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
+  function CL() { try { var a = parent.ARME; return a && a.cloud && a.cloud.ok() ? a.cloud : null; } catch (e) { return null; } }
+  function imgUrl(id) {
+    return imgGetLocal(id).then(function (u) {
+      if (u) return u; var c = CL(); if (!c) return null;
+      return c.get('referti', id).then(function (d) { if (!d || !d.b64) return null; var url = 'data:image/jpeg;base64,' + d.b64; imgPut(id, url); return url; }).catch(function () { return null; });
+    });
+  }
+  function shrink(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        URL.revokeObjectURL(u); var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), d;
+        for (var k = 0; k < 4; k++) {
+          var w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s), c = document.createElement('canvas'); c.width = w; c.height = h;
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+          var q = 0.78; d = c.toDataURL('image/jpeg', q); while (d.length > 700000 && q > 0.4) { q -= 0.08; d = c.toDataURL('image/jpeg', q); }
+          if (d.length <= 700000) break; s *= 0.8;
+        }
+        res(d);
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('Non riesco a leggere questa immagine.')); };
+      im.src = u;
+    });
+  }
+  function addPhotos(files) {
+    return Promise.all(Array.prototype.map.call(files, function (f) {
+      return shrink(f).then(function (url) {
+        var id = rid(); return imgPut(id, url).then(function () {
+          if (CL()) upload(id, url).catch(function () {});
+          return id;
+        });
+      });
+    }));
+  }
+
+  /* ---------- Claude (funzione Netlify in background, passaggio dei dati da Firestore) ---------- */
+  function runJob(kind, req) {
+    var c = CL(); if (!c) return Promise.reject(new Error('login'));
+    var id = rid(), t0 = Date.now();
+    return c.set('jobs', id, { kind: kind, status: 'pending', req: JSON.stringify(req), ts: t0 }).then(function () { return c.call(id); }).then(function () {
+      return new Promise(function (res, rej) {
+        (function poll() {
+          if (Date.now() - t0 > 4 * 60 * 1000) return rej(new Error('timeout'));
+          c.get('jobs', id).then(function (d) {
+            if (d && d.status === 'done') { c.del('jobs', id).catch(function () {}); return res(d.res); }
+            if (d && d.status === 'error') { c.del('jobs', id).catch(function () {}); return rej(new Error(d.err || 'errore')); }
+            setTimeout(poll, 2000);
+          }, function (e) { rej(e); });
+        })();
+      });
+    });
+  }
+  function nice(e) {
+    var m = String(e && (e.code || e.message) || e);
+    if (/login/.test(m)) return 'Per usare Claude devi essere collegato con il tuo account (menu Account).';
+    if (/chiave_mancante/.test(m)) return 'Claude non è ancora collegato: su Netlify manca la chiave ANTHROPIC_API_KEY.';
+    if (/permission-denied/.test(m)) return 'Il database non accetta ancora le visite: vanno aggiornate le regole di Firestore (vedi README).';
+    if (/timeout/.test(m)) return 'Claude ci mette troppo. Riprova tra poco.';
+    if (/funzione/.test(m)) return m;
+    if (/claude 4(01|03)/.test(m)) return 'La chiave di Claude non è valida o non ha credito.';
+    return 'Non è andata: ' + clip(m, 140);
+  }
+  function compact(who, max) {
+    return exams(who).slice(0, max || 20).map(function (e) {
+      return { data: e.date, tipo: e.tipo, categoria: e.cat, struttura: e.struttura, riassunto: clip(e.riassunto, 300), conclusioni: clip(e.conclusioni, 300), prossimo_controllo: e.prossimo,
+        valori: (e.valori || []).map(function (v) { return [v.nome, v.valore != null ? v.valore : v.testo, v.unita, stato(v)]; }) };
+    });
+  }
+
+  /* ---------- schermate ---------- */
+  function paintHead() {
+    document.documentElement.classList.toggle('pesca', S.who === 'F');
+    try { if (parent !== window) parent.document.documentElement.classList.toggle('pesca', S.who === 'F'); } catch (e) {}
+    document.querySelectorAll('.who button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.w === S.who)); });
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === ui.tab)); });
+    try { $('#me').textContent = (parent.ARME && parent.ARME.acct && parent.ARME.acct.l) || '·'; } catch (e) {}
+  }
+  function render() { paintHead(); ({ arch: rArch, trend: rTrend, chat: rChat })[ui.tab](); }
+
+  function upcoming(list) {
+    var today = iso(), lim = iso(new Date(Date.now() + 45 * 864e5)), out = [];
+    list.forEach(function (e) {
+      if (!e.prossimo || e.prossimo > lim) return;
+      /* già fatto se c'è un esame più recente della stessa categoria vicino alla scadenza */
+      var from = iso(new Date(new Date(e.prossimo + 'T12:00:00').getTime() - 60 * 864e5));
+      var done = list.some(function (o) { return o !== e && o.cat === e.cat && String(o.date || '') > String(e.date || '') && String(o.date || '') >= from; });
+      if (!done) out.push(e);
+    });
+    return out.slice(0, 3).map(function (e) { return { e: e, late: e.prossimo < today }; });
+  }
+
+  function rArch() {
+    var all = exams(S.who), cats = {}, h = '';
+    all.forEach(function (e) { cats[e.cat || 'altro'] = 1; });
+    h += '<div class="row" style="margin-top:6px"><button class="btn fl" type="button" id="bPhoto">📷 Foto del referto</button><button class="btn sec fl" type="button" id="bManual">✍️ A mano</button></div>';
+    upcoming(all).forEach(function (u) { h += '<div class="alert">' + (u.late ? '⏰ <b>Controllo in ritardo</b>' : '📅 <b>Controllo in arrivo</b>') + ': ' + esc(u.e.tipo) + ' — entro il ' + fdate(u.e.prossimo) + '</div>'; });
+    if (Object.keys(cats).length > 1) {
+      h += '<div class="chips" style="margin-top:10px"><button class="chip" type="button" data-c="" aria-pressed="' + (!ui.cat) + '">Tutte</button>' + CATS.filter(function (c) { return cats[c[0]]; }).map(function (c) { return '<button class="chip" type="button" data-c="' + c[0] + '" aria-pressed="' + (ui.cat === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</div>';
+    }
+    var list = all.filter(function (e) { return !ui.cat || (e.cat || 'altro') === ui.cat; });
+    if (!list.length) h += '<div class="empty">' + (all.length ? 'Nessun esame in questa categoria.' : 'Ancora nessuna visita per ' + NAME[S.who] + '.<br>Scatta una foto a un referto: Claude lo legge, lo archivia e lo confronta con i precedenti.') + '</div>';
+    list.forEach(function (e) {
+      var f = flagged(e).length;
+      h += '<button class="ex" type="button" data-id="' + e.id + '"><span class="d">' + fdate(e.date) + ' · ' + esc(catName(e.cat).replace(/^\S+\s/, '')) + '</span><b>' + esc(e.tipo || 'Visita') + '</b>' +
+        (e.riassunto ? '<p>' + esc(e.riassunto) + '</p>' : '') + '<div style="margin-top:6px">' + (f ? '<span class="tag bad">' + f + (f === 1 ? ' valore fuori range' : ' valori fuori range') + '</span>' : (e.valori && e.valori.length ? '<span class="tag ok">valori nella norma</span>' : '')) +
+        ((e.imgs || []).length ? '<span class="tag">📎 ' + e.imgs.length + '</span>' : '') + '</div></button>';
+    });
+    $('#main').innerHTML = h;
+  }
+
+  function series() {
+    var m = {};
+    exams(S.who).slice().reverse().forEach(function (e) {
+      (e.valori || []).forEach(function (v) {
+        if (v.valore == null || !v.nome) return; var k = norm(v.nome);
+        (m[k] = m[k] || { nome: v.nome, unita: v.unita || '', pts: [] }).pts.push({ d: e.date || '', v: v.valore, lo: v.rif_min, hi: v.rif_max, id: e.id });
+      });
+    });
+    return Object.keys(m).map(function (k) { return m[k]; });
+  }
+  function spark(p) {
+    var v = p.slice(-8).map(function (x) { return x.v; }); if (v.length < 2) return '';
+    var mn = Math.min.apply(0, v), mx = Math.max.apply(0, v), r = mx - mn || 1;
+    var pts = v.map(function (y, i) { return (i * 64 / (v.length - 1) + 3).toFixed(1) + ',' + (20 - (y - mn) / r * 17).toFixed(1); }).join(' ');
+    return '<svg width="70" height="24" viewBox="0 0 70 24" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function rTrend() {
+    var L = series(); if (!L.length) { $('#main').innerHTML = '<div class="empty">Qui vedi come cambiano nel tempo i valori numerici (colesterolo, glicemia, ferro…).<br>Compaiono appena salvi un esame con dei valori.</div>'; return; }
+    L.forEach(function (s) { var a = s.pts[s.pts.length - 1]; s.bad = (a.lo != null && a.v < a.lo) || (a.hi != null && a.v > a.hi); });
+    L.sort(function (a, b) { return (b.bad - a.bad) || (b.pts.length - a.pts.length) || a.nome.localeCompare(b.nome); });
+    $('#main').innerHTML = L.map(function (s, i) {
+      var a = s.pts[s.pts.length - 1], b = s.pts[s.pts.length - 2], ch = '';
+      if (b) { var dl = a.v - b.v, pc = b.v ? dl / Math.abs(b.v) * 100 : 0; ch = (dl > 0 ? '▲ ' : dl < 0 ? '▼ ' : '= ') + (dl ? Math.abs(Math.round(pc * 10) / 10) + '%' : 'stabile') + ' rispetto a ' + fdate(b.d); }
+      return '<button class="tr" type="button" data-i="' + i + '"><div class="top"><div><b>' + esc(s.nome) + '</b><div class="small muted">' + fdate(a.d) + (ch ? ' · ' + ch : '') + '</div></div><div style="text-align:right"><span class="' + (s.bad ? 'v-alto' : '') + '" style="font-weight:700;white-space:nowrap">' + a.v + ' ' + esc(s.unita) + '</span><br>' + spark(s.pts) + '</div></div><div class="hist" hidden>' +
+        s.pts.slice().reverse().map(function (p) { return fdate(p.d) + ': <b>' + p.v + '</b>' + (p.lo != null || p.hi != null ? ' <span class="muted">(rif. ' + (p.lo != null ? p.lo : '') + '–' + (p.hi != null ? p.hi : '') + ')</span>' : ''); }).join('<br>') + '</div></button>';
+    }).join('');
+    $('#main').onclick = function (ev) { var t = ev.target.closest('.tr'); if (t) { var h = t.querySelector('.hist'); h.hidden = !h.hidden; } };
+  }
+
+  var SUG = ['Cosa è cambiato rispetto all’ultima volta?', 'Riassumimi i valori fuori range', 'Cosa devo chiedere al prossimo medico?', 'Quali controlli sono in scadenza?'];
+  function rChat() {
+    var ch = S.chat[S.who] || [], h = '<div class="chat" id="chat">' + (ch.length ? ch.map(function (m) { return '<div class="msg ' + m.r + '">' + esc(m.t) + '</div>'; }).join('') : '<div class="empty">Chiedi a Claude qualcosa sulle visite di ' + NAME[S.who] + '. Risponde solo in base agli esami archiviati qui.</div>') + '</div>';
+    h += '<div class="chips" style="margin-top:12px">' + SUG.map(function (q) { return '<button class="chip" type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>';
+    h += '<div class="row" style="margin-top:8px"><input type="text" id="q" placeholder="Scrivi una domanda…" style="flex:1"><button class="btn" type="button" id="send">Invia</button></div><p class="small muted" id="cst"></p>';
+    h += '<p class="small muted">Claude non è un medico: spiega e confronta, ma per diagnosi e terapie decide il medico.</p>';
+    $('#main').innerHTML = h; var c = $('#chat'); if (c) c.lastElementChild && c.lastElementChild.scrollIntoView({ block: 'end' });
+  }
+  function ask(q) {
+    q = String(q || '').trim(); if (!q) return; var who = S.who, st = $('#cst');
+    if (!CL()) { st.className = 'err'; st.textContent = nice(new Error('login')); return; }
+    var hist = (S.chat[who] || []).slice(-8);
+    S.chat[who] = (S.chat[who] || []).concat([{ r: 'u', t: q }]).slice(-40); save(); rChat();
+    $('#cst').innerHTML = '<span class="sp"></span>Claude sta leggendo lo storico…'; $('#send').disabled = true;
+    runJob('ask', { who: NAME[who], q: q, today: iso(), history: hist, ctx: compact(who, 25) }).then(function (t) {
+      S.chat[who] = S.chat[who].concat([{ r: 'a', t: t || '(nessuna risposta)' }]).slice(-40); save(); if (ui.tab === 'chat' && S.who === who) rChat();
+    }, function (e) { if (ui.tab === 'chat' && S.who === who) { rChat(); $('#cst').className = 'err small'; $('#cst').textContent = nice(e); } });
+  }
+
+  /* ---------- fogli ---------- */
+  function sheet(html) { $('#sin').innerHTML = html; $('#sheet').hidden = false; $('#sin').scrollTop = 0; }
+  function closeSheet() { $('#sheet').hidden = true; $('#sin').innerHTML = ''; ui.open = null; }
+  function loadThumbs(root) { root.querySelectorAll('img[data-img]').forEach(function (im) { imgUrl(im.dataset.img).then(function (u) { if (u) im.src = u; else im.alt = 'foto non disponibile qui'; }); }); }
+
+  var draft = null; /* esame in modifica / bozza dell'analisi */
+  function thumbsHtml(ids, rm) { return '<div class="thumbs" id="thumbs">' + ids.map(function (id) { return '<div class="t"><img data-img="' + id + '" alt="">' + (rm ? '<button class="rm" type="button" data-rm="' + id + '" aria-label="Togli foto">×</button>' : '') + '</div>'; }).join('') + '<button class="add" type="button" id="addMore">+ foto</button></div>'; }
+
+  function newSheet(pre) {
+    draft = { imgs: pre || [] };
+    sheet('<h2>Nuovo referto · ' + NAME[S.who] + '</h2><p class="small muted">Fotografa tutte le pagine (anche più foto). Claude legge i valori, riassume e confronta con gli esami precedenti.</p>' + thumbsHtml(draft.imgs, true) +
+      '<label class="f" for="hint">Nota (facoltativa)</label><input type="text" id="hint" placeholder="Es. controllo annuale, ecografia tiroide…">' +
+      '<div id="nst"></div><div class="row" style="margin-top:14px"><button class="btn fl" type="button" id="go"' + (draft.imgs.length ? '' : ' disabled') + '>✨ Leggi con Claude</button></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn sec fl" type="button" id="onlyph"' + (draft.imgs.length ? '' : ' disabled') + '>Salva solo le foto</button><button class="btn sec fl" type="button" data-close>Annulla</button></div>');
+    loadThumbs($('#sin'));
+  }
+  function refreshNew() { var t = $('#thumbs'); if (!t) return; t.outerHTML = thumbsHtml(draft.imgs, true); loadThumbs($('#sin')); $('#go').disabled = $('#onlyph').disabled = !draft.imgs.length; }
+
+  function analyze() {
+    var st = $('#nst'), c = CL();
+    if (!c) { st.innerHTML = '<p class="err">' + esc(nice(new Error('login'))) + '</p>'; return; }
+    var t0 = Date.now(), tm = setInterval(function () { var e = $('#nst'); if (!e) return clearInterval(tm); e.innerHTML = '<p><span class="sp"></span>Claude sta leggendo il referto… ' + Math.round((Date.now() - t0) / 1000) + 's</p>'; }, 1000);
+    st.innerHTML = '<p><span class="sp"></span>Carico le foto…</p>'; $('#go').disabled = true; $('#onlyph').disabled = true;
+    var who = S.who, hint = ($('#hint') || {}).value || '';
+    /* addPhotos ha già avviato il caricamento su Firestore: aspetto che sia finito (o lo rifaccio) */
+    var ids = draft.imgs.slice();
+    Promise.all(ids.map(function (id) { return upl[id] || imgGetLocal(id).then(function (u) { if (!u) throw new Error('foto mancante'); return upload(id, u); }); }))
+      .then(function () { return runJob('analyze', { who: NAME[who], today: iso(), hint: hint, imgs: ids, prev: compact(who, 20) }); })
+      .then(function (t) {
+        clearInterval(tm); var r; try { r = JSON.parse(t); } catch (e) { throw new Error('risposta non leggibile'); }
+        var d = { id: rid(), who: who, imgs: ids, ai: 1, date: /^\d{4}-\d{2}-\d{2}$/.test(r.data || '') ? r.data : '', tipo: r.tipo || 'Referto', cat: r.categoria || 'altro', struttura: r.struttura || '', medico: r.medico || '',
+          riassunto: r.riassunto || '', conclusioni: r.conclusioni || '', indicazioni: r.indicazioni || [], prossimo: /^\d{4}-\d{2}-\d{2}$/.test(r.prossimo_controllo || '') ? r.prossimo_controllo : '',
+          confronto: r.confronto || '', domande: r.da_chiedere_al_medico || [], paziente: r.paziente || '', leggibilita: r.leggibilita || '',
+          valori: (r.valori || []).map(function (v) { return { nome: v.nome, valore: v.valore == null ? null : Number(v.valore), testo: v.testo || '', unita: v.unita || '', rif_min: v.rif_min == null ? null : v.rif_min, rif_max: v.rif_max == null ? null : v.rif_max, stato: v.stato || 'n/d' }; }), created: Date.now() };
+        formSheet(d, true);
+      }, function (e) { clearInterval(tm); var s = $('#nst'); if (s) s.innerHTML = '<p class="err">' + esc(nice(e)) + '</p>'; var g = $('#go'); if (g) g.disabled = false; var o = $('#onlyph'); if (o) o.disabled = false; });
+  }
+
+  function vrowHtml(v) {
+    v = v || {};
+    return '<div class="vrow"><button type="button" class="x" data-delv>Togli</button><input type="text" data-k="nome" placeholder="Valore (es. Colesterolo LDL)" value="' + esc(v.nome) + '"><div class="g4" style="margin-top:6px">' +
+      '<input type="text" inputmode="decimal" data-k="valore" placeholder="Risultato" value="' + esc(v.valore != null ? v.valore : (v.testo || '')) + '"><input type="text" data-k="unita" placeholder="Unità" value="' + esc(v.unita) + '">' +
+      '<input type="text" inputmode="decimal" data-k="rif_min" placeholder="Min" value="' + esc(v.rif_min) + '"><input type="text" inputmode="decimal" data-k="rif_max" placeholder="Max" value="' + esc(v.rif_max) + '"></div></div>';
+  }
+  function formSheet(d, review) {
+    draft = d; var isNew = !S.exams[d.id];
+    var tipi = ['Esami del sangue', 'Esami delle urine', 'Visita medica', 'Visita specialistica', 'Ecografia', 'Elettrocardiogramma', 'Radiografia', 'Visita dentistica', 'Visita oculistica', 'Visita dermatologica'];
+    sheet('<h2>' + (review ? 'Ecco cosa ha letto Claude' : isNew ? 'Nuova visita' : 'Modifica visita') + '</h2>' +
+      (review ? '<p class="small muted">Controlla i dati: puoi correggere tutto prima di salvare.' + (d.paziente ? ' Sul referto c’è scritto: <b>' + esc(d.paziente) + '</b>.' : '') + (d.leggibilita ? ' Lettura: ' + esc(d.leggibilita) : '') + '</p>' : '') +
+      '<label class="f">Di chi è</label><div class="who" id="fwho"><button type="button" data-w="R" aria-pressed="' + (d.who === 'R') + '">Berto</button><button type="button" data-w="F" aria-pressed="' + (d.who === 'F') + '">Pesca</button></div>' +
+      '<div class="g2"><div><label class="f" for="fdate">Data</label><input type="date" id="fdate" value="' + esc(d.date || '') + '"></div><div><label class="f" for="fcat">Categoria</label><select id="fcat">' + CATS.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === (d.cat || 'altro') ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></div></div>' +
+      '<label class="f" for="ftipo">Tipo</label><input type="text" id="ftipo" list="tipi" value="' + esc(d.tipo || '') + '" placeholder="Es. Esami del sangue"><datalist id="tipi">' + tipi.map(function (t) { return '<option value="' + t + '">'; }).join('') + '</datalist>' +
+      '<div class="g2"><div><label class="f" for="fstr">Struttura</label><input type="text" id="fstr" value="' + esc(d.struttura) + '"></div><div><label class="f" for="fmed">Medico</label><input type="text" id="fmed" value="' + esc(d.medico) + '"></div></div>' +
+      '<label class="f" for="fris">In breve</label><textarea id="fris">' + esc(d.riassunto) + '</textarea>' +
+      '<label class="f">Valori</label><div id="vals">' + (d.valori || []).map(vrowHtml).join('') + '</div><button class="btn sec" type="button" id="addv" style="margin-top:8px">+ Aggiungi valore</button>' +
+      '<label class="f" for="fcon">Conclusioni del medico</label><textarea id="fcon">' + esc(d.conclusioni) + '</textarea>' +
+      '<label class="f" for="find">Indicazioni (una per riga)</label><textarea id="find">' + esc((d.indicazioni || []).join('\n')) + '</textarea>' +
+      '<label class="f" for="fnext">Prossimo controllo</label><input type="date" id="fnext" value="' + esc(d.prossimo || '') + '">' +
+      '<label class="f">Foto</label>' + thumbsHtml(d.imgs || [], true) +
+      '<div class="row" style="margin-top:16px"><button class="btn fl" type="button" id="fsave">Salva</button><button class="btn sec fl" type="button" data-close>' + (review ? 'Scarta' : 'Annulla') + '</button></div>');
+    loadThumbs($('#sin'));
+  }
+  function readForm() {
+    var d = draft; d.date = $('#fdate').value; d.cat = $('#fcat').value; d.tipo = $('#ftipo').value.trim() || 'Visita'; d.struttura = $('#fstr').value.trim(); d.medico = $('#fmed').value.trim();
+    d.riassunto = $('#fris').value.trim(); d.conclusioni = $('#fcon').value.trim(); d.indicazioni = $('#find').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); d.prossimo = $('#fnext').value;
+    var ps = document.querySelector('#fwho button[aria-pressed="true"]'); if (ps) d.who = ps.dataset.w;
+    d.valori = Array.prototype.map.call(document.querySelectorAll('#vals .vrow'), function (r) {
+      var g = function (k) { return r.querySelector('[data-k="' + k + '"]').value.trim(); }, raw = g('valore'), n = num(raw);
+      var v = { nome: g('nome'), valore: n, testo: n == null ? raw : '', unita: g('unita'), rif_min: num(g('rif_min')), rif_max: num(g('rif_max')) }; v.stato = stato(v); return v;
+    }).filter(function (v) { return v.nome && (v.valore != null || v.testo); });
+    return d;
+  }
+
+  function detail(id) {
+    var e = S.exams[id]; if (!e) return; ui.open = id;
+    var rows = (e.valori || []).map(function (v) {
+      var s = stato(v), rf = v.rif_min != null || v.rif_max != null ? '<div class="small muted">rif. ' + (v.rif_min != null ? v.rif_min : '') + '–' + (v.rif_max != null ? v.rif_max : '') + '</div>' : '';
+      return '<tr><td>' + esc(v.nome) + rf + '</td><td class="v-' + s + '">' + esc(vshow(v)) + (s === 'alto' ? ' ▲' : s === 'basso' ? ' ▼' : '') + '</td></tr>';
+    }).join('');
+    var li = function (a) { return '<ul class="l">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    sheet('<div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">' + fdate(e.date) + ' · ' + NAME[e.who] + '</div><h2>' + esc(e.tipo) + '</h2>' +
+      (e.struttura || e.medico ? '<div class="muted small">' + esc([e.struttura, e.medico].filter(Boolean).join(' · ')) + '</div>' : '') +
+      (e.riassunto ? '<p>' + esc(e.riassunto) + '</p>' : '') +
+      (e.confronto ? '<div class="sec-h">Confronto con i precedenti</div><div class="box">' + esc(e.confronto) + '</div>' : (CL() ? '<button class="btn sec" type="button" id="dcmp" style="margin-top:8px">↔ Confronta con i precedenti</button><div id="dst"></div>' : '')) +
+      (rows ? '<div class="sec-h">Valori</div><table class="vt">' + rows + '</table>' : '') +
+      (e.conclusioni ? '<div class="sec-h">Conclusioni</div><p style="margin:4px 0">' + esc(e.conclusioni) + '</p>' : '') +
+      ((e.indicazioni || []).length ? '<div class="sec-h">Indicazioni</div>' + li(e.indicazioni) : '') +
+      (e.prossimo ? '<div class="sec-h">Prossimo controllo</div><p style="margin:4px 0">📅 ' + fdate(e.prossimo) + '</p>' : '') +
+      ((e.domande || []).length ? '<div class="sec-h">Da chiedere al medico</div>' + li(e.domande) : '') +
+      ((e.imgs || []).length ? '<div class="sec-h">Foto</div><div class="thumbs">' + e.imgs.map(function (i) { return '<div class="t"><img data-img="' + i + '" data-view="' + i + '" alt="" style="cursor:zoom-in"></div>'; }).join('') + '</div>' : '') +
+      '<p class="small muted" style="margin-top:14px">Riassunto e confronto sono di Claude: non sono un parere medico.</p>' +
+      '<div class="row" style="margin-top:12px"><button class="btn sec fl" type="button" id="dedit">Modifica</button><button class="btn bad fl" type="button" id="ddel">Elimina</button></div><div class="row" style="margin-top:8px"><button class="btn sec fl" type="button" data-close>Chiudi</button></div>');
+    loadThumbs($('#sin'));
+  }
+  function compare(id) {
+    var e = S.exams[id], st = $('#dst'); $('#dcmp').disabled = true; st.innerHTML = '<p><span class="sp"></span>Claude confronta con gli esami precedenti…</p>';
+    var others = compact(e.who, 25).filter(function (x) { return !(x.data === e.date && x.tipo === e.tipo); });
+    runJob('ask', { who: NAME[e.who], today: iso(), q: 'Confronta in modo concreto questo esame con i precedenti della stessa persona (valori, date, direzione del cambiamento). Esame da confrontare: ' + JSON.stringify(compact(e.who, 100).filter(function (x) { return x.data === e.date && x.tipo === e.tipo; })[0] || {}), ctx: others }).then(function (t) {
+      e.confronto = t; save(); if (ui.open === id) detail(id);
+    }, function (er) { var s = $('#dst'); if (s) s.innerHTML = '<p class="err">' + esc(nice(er)) + '</p>'; var b = $('#dcmp'); if (b) b.disabled = false; });
+  }
+  function view(id) { imgUrl(id).then(function (u) { if (!u) return; var v = document.createElement('div'); v.className = 'viewer'; v.innerHTML = '<img src="' + u + '" alt="">'; v.onclick = function () { v.remove(); }; document.body.appendChild(v); }); }
+
+  /* ---------- eventi ---------- */
+  var pickFor = null; /* 'new' | 'form' */
+  function pick(f) { pickFor = f; $('#file').click(); }
+  $('#file').addEventListener('change', function () {
+    var fs = Array.prototype.slice.call(this.files || []); this.value = ''; if (!fs.length) return;
+    addPhotos(fs).then(function (ids) {
+      if (pickFor === 'new') { draft.imgs = draft.imgs.concat(ids); refreshNew(); }
+      else if (pickFor === 'form') { draft.imgs = (draft.imgs || []).concat(ids); readForm(); formSheet(draft, !!draft.ai && !S.exams[draft.id]); }
+      else if (pickFor === 'start') { newSheet(ids); }
+    }, function (e) { var s = $('#nst'); if (s) s.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; else alert(e.message); });
+  });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target, b;
+    if (t.closest('[data-close]') || t.id === 'sheet') return closeSheet();
+    if ((b = t.closest('.who button[data-w]')) && !t.closest('#sheet')) { S.who = b.dataset.w; ui.cat = ''; save(); return render(); }
+    if ((b = t.closest('#fwho button'))) { document.querySelectorAll('#fwho button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); return; }
+    if ((b = t.closest('.tabs button'))) { ui.tab = b.dataset.t; return render(); }
+    if (t.closest('#me')) { try { parent.ARME.openAccount(); } catch (e) {} return; }
+    if (t.id === 'bPhoto') return pick('start');
+    if (t.id === 'bManual') return formSheet({ id: rid(), who: S.who, date: iso(), cat: 'visita', tipo: '', imgs: [], valori: [], indicazioni: [], created: Date.now() }, false);
+    if ((b = t.closest('.chip[data-c]'))) { ui.cat = b.dataset.c; return render(); }
+    if ((b = t.closest('.chip[data-q]'))) return ask(b.dataset.q);
+    if (t.id === 'send') { var q = $('#q'); return ask(q.value); }
+    if ((b = t.closest('.ex'))) return detail(b.dataset.id);
+    if (t.id === 'go') return analyze();
+    if (t.id === 'onlyph') return formSheet({ id: rid(), who: S.who, date: iso(), cat: 'altro', tipo: '', imgs: draft.imgs, valori: [], indicazioni: [], created: Date.now() }, false);
+    if (t.id === 'addMore') return pick($('#fsave') ? 'form' : 'new');
+    if ((b = t.closest('[data-rm]'))) { draft.imgs = draft.imgs.filter(function (i) { return i !== b.dataset.rm; }); return $('#fsave') ? (readForm(), formSheet(draft, !!draft.ai && !S.exams[draft.id])) : refreshNew(); }
+    if (t.id === 'addv') { $('#vals').insertAdjacentHTML('beforeend', vrowHtml()); return; }
+    if (t.closest('[data-delv]')) { t.closest('.vrow').remove(); return; }
+    if (t.id === 'fsave') { var d = readForm(); if (!d.date && !d.tipo) return; S.exams[d.id] = d; save(); S.who = d.who; closeSheet(); ui.tab = 'arch'; ui.cat = ''; return render(); }
+    if ((b = t.closest('[data-view]'))) return view(b.dataset.view);
+    if (t.id === 'dedit') return formSheet(JSON.parse(JSON.stringify(S.exams[ui.open])), false);
+    if (t.id === 'dcmp') return compare(ui.open);
+    if (t.id === 'ddel') { if (confirm('Eliminare questa visita? Non si può annullare.')) { S.exams[ui.open].del = 1; S.exams[ui.open].updated = Date.now(); save(); closeSheet(); render(); } return; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'q') ask(e.target.value); });
+
+  /* ---------- avvio ---------- */
+  window.addEventListener('storage', function () { load(); if (!ui.open && $('#sheet').hidden) render(); });
+  render();
+})();
+</script>
+</body>
+</html>
