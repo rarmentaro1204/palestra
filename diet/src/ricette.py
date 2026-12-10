@@ -64,9 +64,6 @@ add('colF', 'F', '🍫', 'Porridge cacao e banana', 7, [AVF, LIF, ['Banana', '80
 add('colF', 'F', '🎃', 'Porridge zucca e cannella', 10, [AVF, LIF, ['Zucca cotta', '80 g'], ['Miele', '5 g'], ['Cannella', 'q.b.']],
     ['Schiaccia la zucca e cuocila con latte e avena.', 'Miele e cannella alla fine.'],
     'https://blog.giallozafferano.it/atavolacontea/ricetta-porridge-overnight-oats-autunnale/', GZB)
-add('colF', 'F', '🥚', 'Porridge cremoso con l’uovo', 8, [["Farina d'avena", '20 g'], ['Uovo', '1'], LIF, ['Miele', '8 g'], ['Frutta di stagione', '100 g']],
-    ['Cuoci latte e farina d’avena 3 minuti.', 'Fuori dal fuoco sbatti dentro l’uovo velocemente: diventa una crema.', 'Rimetti 30 secondi sul fuoco, poi miele e frutta.'],
-    'https://www.fattoincasadabenedetta.it/ricetta/porridge/', BEN, 'È la colazione “B” del piano.')
 
 # ---------- PRANZO BERTO: PASTA E CARNE BIANCA ----------
 PI, TA, OL = ['Pasta integrale', '70 g'], ['Petto di tacchino o pollo', '130 g'], ['Olio EVO', '5 ml']
@@ -390,6 +387,14 @@ add('cenFPass', 'F', '🥒', 'Vellutata zucca e zucchine', 25, [['Zucca e zucchi
     'https://www.fattoincasadabenedetta.it/ricetta/vellutata-di-zucca-e-zucchine/', BEN)
 
 if __name__ == '__main__':
+    for r in R:
+        if r['slot'] == 'colR' and r['n'].startswith('Porridge'):
+            r['ing'] = [x for x in r['ing'] if x[0] != 'Cioccolato fondente'] + [['Proteina soia GymBeam', '20 g']]
+            r['steps'] = [x for x in r['steps'] if 'cioccolato' not in x] + ['Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua.']
+            r['n'] = 'Porridge proteico alla cannella' if 'cioccolato' in r['n'] else r['n'].replace('Porridge', 'Porridge proteico')
+            r['note'] = ''
+    import ricette_cb
+    ricette_cb.build(R)
     json.dump(R, open('ric.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     import collections
     print(len(R), dict(collections.Counter(r['slot'] for r in R)))

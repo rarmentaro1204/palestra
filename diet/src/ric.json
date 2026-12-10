@@ -5,7 +5,7 @@
 "p": "R",
 "we": false,
 "e": "🍫",
-"n": "Porridge al cioccolato fondente",
+"n": "Porridge proteico alla cannella",
 "min": 7,
 "ing": [
 [
@@ -17,20 +17,20 @@
 "40 g"
 ],
 [
-"Cioccolato fondente",
-"10 g"
-],
-[
 "Cannella",
 "q.b."
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Scalda latte e avena a fuoco basso, mescolando, per 4-5 minuti.",
-"Spegni, aggiungi il cioccolato a pezzetti e lascia sciogliere.",
-"Spolvera di cannella."
+"Spolvera di cannella.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
-"note": "La base del piano.",
+"note": "",
 "src": "https://www.fattoincasadabenedetta.it/ricetta/porridge/",
 "srcN": "Fatto in casa da Benedetta"
 },
@@ -40,7 +40,7 @@
 "p": "R",
 "we": false,
 "e": "🍎",
-"n": "Porridge mela e cannella",
+"n": "Porridge proteico mela e cannella",
 "min": 8,
 "ing": [
 [
@@ -58,12 +58,17 @@
 [
 "Cannella",
 "½ cucchiaino"
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Cuoci la mela 2 minuti in padellino con un goccio d’acqua e la cannella.",
 "Aggiungi latte e avena e cuoci 4-5 minuti.",
-"Servi con la mela sopra."
+"Servi con la mela sopra.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
 "note": "",
 "src": "https://ricette.giallozafferano.it/Porridge.html",
@@ -75,7 +80,7 @@
 "p": "R",
 "we": false,
 "e": "🍌",
-"n": "Porridge banana e cacao",
+"n": "Porridge proteico banana e cacao",
 "min": 7,
 "ing": [
 [
@@ -93,12 +98,17 @@
 [
 "Cacao amaro",
 "5 g"
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Schiaccia metà banana nel latte e porta a bollore con l’avena.",
 "A fine cottura aggiungi il cacao.",
-"Completa con l’altra metà a rondelle."
+"Completa con l’altra metà a rondelle.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
 "note": "",
 "src": "https://blog.giallozafferano.it/dulcisinforno/porridge-ricetta-avena/",
@@ -110,7 +120,7 @@
 "p": "R",
 "we": false,
 "e": "🍐",
-"n": "Porridge pera e noci",
+"n": "Porridge proteico pera e noci",
 "min": 8,
 "ing": [
 [
@@ -128,11 +138,16 @@
 [
 "Noci",
 "5 g"
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Cuoci latte e avena con la pera grattugiata, così si addolcisce senza zucchero.",
-"Servi con le noci tritate."
+"Servi con le noci tritate.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
 "note": "",
 "src": "https://blog.giallozafferano.it/rusyna/porridge-di-avena/",
@@ -144,7 +159,7 @@
 "p": "R",
 "we": false,
 "e": "🎃",
-"n": "Porridge alla zucca speziata",
+"n": "Porridge proteico alla zucca speziata",
 "min": 10,
 "ing": [
 [
@@ -166,14 +181,19 @@
 [
 "Cannella e zenzero",
 "q.b."
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Frulla o schiaccia la zucca cotta.",
 "Cuoci con latte, avena e spezie per 5 minuti.",
-"Un filo di miele alla fine."
+"Un filo di miele alla fine.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
-"note": "Versione calda dell’idea autunnale del blog.",
+"note": "",
 "src": "https://blog.giallozafferano.it/atavolacontea/ricetta-porridge-overnight-oats-autunnale/",
 "srcN": "Blog GialloZafferano"
 },
@@ -183,7 +203,7 @@
 "p": "R",
 "we": false,
 "e": "🫐",
-"n": "Porridge ai frutti di bosco caldi",
+"n": "Porridge proteico ai frutti di bosco caldi",
 "min": 8,
 "ing": [
 [
@@ -201,12 +221,17 @@
 [
 "Miele",
 "4 g"
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Scalda i frutti di bosco 3 minuti finché fanno il loro sugo.",
 "Cuoci latte e avena a parte.",
-"Versa la composta calda sopra."
+"Versa la composta calda sopra.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
 "note": "",
 "src": "https://www.fattoincasadabenedetta.it/ricetta/overnight-porridge/",
@@ -218,7 +243,7 @@
 "p": "R",
 "we": false,
 "e": "🥜",
-"n": "Porridge burro d’arachidi e banana",
+"n": "Porridge proteico burro d’arachidi e banana",
 "min": 7,
 "ing": [
 [
@@ -236,12 +261,17 @@
 [
 "Banana",
 "40 g"
+],
+[
+"Proteina soia GymBeam",
+"20 g"
 ]
 ],
 "steps": [
 "Cuoci latte e avena 4-5 minuti.",
 "Spegni e sciogli dentro il burro d’arachidi.",
-"Banana a rondelle sopra."
+"Banana a rondelle sopra.",
+"Fuori dal fuoco mescola la proteina; se è troppo denso aggiungi un goccio d’acqua."
 ],
 "note": "",
 "src": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-3-idee-di-porridge-overnight-senza-cottura/",
@@ -545,45 +575,6 @@
 "note": "",
 "src": "https://blog.giallozafferano.it/atavolacontea/ricetta-porridge-overnight-oats-autunnale/",
 "srcN": "Blog GialloZafferano"
-},
-{
-"id": "colF08",
-"slot": "colF",
-"p": "F",
-"we": false,
-"e": "🥚",
-"n": "Porridge cremoso con l’uovo",
-"min": 8,
-"ing": [
-[
-"Farina d'avena",
-"20 g"
-],
-[
-"Uovo",
-"1"
-],
-[
-"Latte intero",
-"150 ml"
-],
-[
-"Miele",
-"8 g"
-],
-[
-"Frutta di stagione",
-"100 g"
-]
-],
-"steps": [
-"Cuoci latte e farina d’avena 3 minuti.",
-"Fuori dal fuoco sbatti dentro l’uovo velocemente: diventa una crema.",
-"Rimetti 30 secondi sul fuoco, poi miele e frutta."
-],
-"note": "È la colazione “B” del piano.",
-"src": "https://www.fattoincasadabenedetta.it/ricetta/porridge/",
-"srcN": "Fatto in casa da Benedetta"
 },
 {
 "id": "praPasta01",
@@ -4135,5 +4126,3472 @@
 "note": "",
 "src": "https://www.fattoincasadabenedetta.it/ricetta/vellutata-di-zucca-e-zucchine/",
 "srcN": "Fatto in casa da Benedetta"
+},
+{
+"id": "cbPasta01",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🍝",
+"n": "Pasta al ragù di lenticchie e soia",
+"min": 30,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Lenticchie in scatola",
+"R:80g F:60g"
+],
+[
+"Granulare di soia (secco)",
+"R:25g F:10g"
+],
+[
+"Passata di pomodoro",
+"R:150g F:120g"
+],
+[
+"Carote",
+"R:60g F:50g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Reidrata la soia 10 minuti in acqua calda salata e strizzala.",
+"Rosola la carota tritata con l’olio, aggiungi soia, lenticchie e passata: 15 minuti.",
+"Cuoci la pasta e saltala nel ragù."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-al-rag%c3%b9-di-lenticchie/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+498,
+30,
+75,
+8
+],
+"F": [
+384,
+20,
+60,
+7
+]
+}
+},
+{
+"id": "cbPasta02",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🟢",
+"n": "Pasta al pesto di piselli e mandorle con tofu",
+"min": 25,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Piselli surgelati",
+"100 g"
+],
+[
+"Mandorle",
+"5 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Basilico e aglio",
+"q.b."
+]
+],
+"steps": [
+"Lessa i piselli 5 minuti e frullane due terzi con mandorle, basilico, olio e un po’ d’acqua.",
+"Rosola il tofu a dadini finché è dorato.",
+"Condisci la pasta con il pesto, i piselli interi e il tofu."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-al-pesto-di-piselli-e-mandorle/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+613,
+39,
+60,
+24
+],
+"F": [
+450,
+25,
+51,
+16
+]
+}
+},
+{
+"id": "cbPasta03",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🥦",
+"n": "Pasta al pesto di broccoli e noci con tofu",
+"min": 25,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Broccoli",
+"200 g"
+],
+[
+"Noci",
+"R:8g F:5g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Aglio e pepe",
+"q.b."
+]
+],
+"steps": [
+"Cuoci i broccoli nell’acqua della pasta.",
+"Frullali con noci, olio, aglio e un mestolo d’acqua.",
+"Salta il tofu sbriciolato e unisci tutto alla pasta."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-al-pesto-di-broccoli-e-noci/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+620,
+40,
+57,
+27
+],
+"F": [
+437,
+25,
+48,
+17
+]
+}
+},
+{
+"id": "cbPasta04",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🍄",
+"n": "Pasta ai funghi e noci con tofu",
+"min": 25,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Funghi",
+"200 g"
+],
+[
+"Noci",
+"R:8g F:5g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Aglio e prezzemolo",
+"q.b."
+]
+],
+"steps": [
+"Trifola i funghi con aglio e olio.",
+"Aggiungi il tofu a cubetti e rosola 5 minuti.",
+"Salta la pasta con noci tritate e prezzemolo."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-ai-funghi-e-noci-ricetta-vegana/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+606,
+41,
+52,
+27
+],
+"F": [
+423,
+27,
+43,
+17
+]
+}
+},
+{
+"id": "cbPasta05",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🌿",
+"n": "Orecchiette alle cime di rapa con soia",
+"min": 30,
+"ing": [
+[
+"Orecchiette",
+"R:70g F:60g"
+],
+[
+"Granulare di soia (secco)",
+"R:35g F:15g"
+],
+[
+"Cime di rapa",
+"200 g"
+],
+[
+"Pangrattato",
+"10 g"
+],
+[
+"Olio EVO",
+"R:8ml F:5ml"
+],
+[
+"Aglio e peperoncino",
+"q.b."
+]
+],
+"steps": [
+"Reidrata la soia e rosolala con aglio e peperoncino.",
+"Lessa cime di rapa e orecchiette nella stessa pentola.",
+"Salta tutto e finisci con il pangrattato tostato."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/orecchiette-con-le-cime-di-rapa/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+520,
+32,
+75,
+10
+],
+"F": [
+390,
+21,
+62,
+7
+]
+}
+},
+{
+"id": "cbPasta06",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🍅",
+"n": "Pasta ai pomodorini, melanzane e ceci",
+"min": 30,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Ceci in scatola",
+"R:100g F:80g"
+],
+[
+"Granulare di soia (secco)",
+"R:35g F:15g"
+],
+[
+"Melanzane",
+"150 g"
+],
+[
+"Pomodorini",
+"150 g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Cuoci le melanzane a cubi in padella con poca acqua.",
+"Aggiungi pomodorini, ceci e soia reidratata.",
+"Frulla un terzo del condimento per fare crema e condisci la pasta."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-con-crema-di-melanzane-pomodorini-al-forno-e-ceci/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+571,
+37,
+79,
+10
+],
+"F": [
+445,
+24,
+64,
+10
+]
+}
+},
+{
+"id": "cbPasta07",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🥒",
+"n": "Pasta al pesto di zucchine e porri con tofu",
+"min": 25,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Zucchine",
+"200 g"
+],
+[
+"Porri",
+"60 g"
+],
+[
+"Pinoli",
+"R:8g F:5g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Stufa zucchine e porro con poca acqua.",
+"Frulla metà con pinoli e olio.",
+"Rosola il tofu e unisci pasta, crema e verdure."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-al-pesto-di-zucchine-porri-e-pinoli/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+610,
+38,
+57,
+27
+],
+"F": [
+426,
+23,
+48,
+17
+]
+}
+},
+{
+"id": "cbPasta08",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🌱",
+"n": "Pasta con cime di rapa, pomodorini e tempeh",
+"min": 30,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tempeh",
+"R:120g F:50g"
+],
+[
+"Cime di rapa",
+"150 g"
+],
+[
+"Pomodorini",
+"120 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Lievito alimentare",
+"5 g"
+]
+],
+"steps": [
+"Cuoci i pomodorini in forno o in padella finché appassiscono.",
+"Rosola il tempeh sbriciolato.",
+"Lessa le cime di rapa con la pasta e salta tutto, con il lievito alimentare."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-di-canapa-con-cime-di-rapa-e-pomodorini-confit/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+578,
+40,
+63,
+20
+],
+"F": [
+412,
+25,
+51,
+12
+]
+}
+},
+{
+"id": "cbRiso01",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🎃",
+"n": "Risotto zucca e rosmarino con tofu",
+"min": 35,
+"ing": [
+[
+"Riso Carnaroli",
+"R:70g F:55g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Zucca",
+"200 g"
+],
+[
+"Parmigiano",
+"10 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Rosmarino e brodo vegetale",
+"q.b."
+]
+],
+"steps": [
+"Cuoci la zucca a dadini con il rosmarino.",
+"Tosta il riso, uniscilo e porta a cottura con il brodo.",
+"Manteca col parmigiano; il tofu rosolato va sopra."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/risotto-vegano-zucca-e-rosmarino/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+600,
+33,
+68,
+23
+],
+"F": [
+421,
+19,
+54,
+15
+]
+}
+},
+{
+"id": "cbRiso02",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🍄",
+"n": "Risotto ai funghi con soia",
+"min": 35,
+"ing": [
+[
+"Riso Carnaroli",
+"R:70g F:55g"
+],
+[
+"Granulare di soia (secco)",
+"R:35g F:15g"
+],
+[
+"Funghi",
+"200 g"
+],
+[
+"Parmigiano",
+"10 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Aglio, timo, brodo",
+"q.b."
+]
+],
+"steps": [
+"Trifola i funghi con aglio e timo.",
+"Tosta il riso e cuocilo con brodo e soia reidratata.",
+"Unisci i funghi e manteca."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/risotto-ai-funghi/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+475,
+33,
+66,
+9
+],
+"F": [
+358,
+22,
+49,
+9
+]
+}
+},
+{
+"id": "cbRiso03",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🟢",
+"n": "Risotto ai piselli con tofu",
+"min": 35,
+"ing": [
+[
+"Riso Carnaroli",
+"R:65g F:55g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Piselli surgelati",
+"R:120g F:100g"
+],
+[
+"Parmigiano",
+"10 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Cipolla e brodo",
+"q.b."
+]
+],
+"steps": [
+"Frulla metà dei piselli cotti.",
+"Cuoci il risotto con brodo e piselli interi.",
+"Manteca con crema di piselli e parmigiano; tofu dorato sopra."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/risotto-vegano-ai-piselli/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+618,
+38,
+67,
+23
+],
+"F": [
+441,
+23,
+55,
+15
+]
+}
+},
+{
+"id": "cbRiso04",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🥜",
+"n": "Riso integrale alle verdure thai con tofu",
+"min": 35,
+"ing": [
+[
+"Riso integrale",
+"R:70g F:55g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Broccoli",
+"100 g"
+],
+[
+"Carote",
+"80 g"
+],
+[
+"Burro di arachidi",
+"R:8g F:5g"
+],
+[
+"Salsa di soia",
+"R:15ml F:10ml"
+],
+[
+"Zenzero e limone",
+"q.b."
+]
+],
+"steps": [
+"Lessa il riso.",
+"Salta verdure e tofu.",
+"Sciogli burro di arachidi, soia, zenzero e limone con un goccio d’acqua e condisci."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/riso-integrale-con-verdure-thai/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+582,
+36,
+69,
+20
+],
+"F": [
+380,
+20,
+54,
+11
+]
+}
+},
+{
+"id": "cbRiso05",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🍋",
+"n": "Cous cous al curry con ceci e tofu",
+"min": 20,
+"ing": [
+[
+"Cous cous",
+"R:65g F:55g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Ceci in scatola",
+"60 g"
+],
+[
+"Peperoni",
+"100 g"
+],
+[
+"Zucchine",
+"100 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Curry",
+"q.b."
+]
+],
+"steps": [
+"Gonfia il cous cous con acqua calda salata e curry.",
+"Salta le verdure, poi tofu e ceci.",
+"Sgrana e unisci."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/cous-cous-vegano-con-curry-e-verdure/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+615,
+38,
+66,
+23
+],
+"F": [
+450,
+24,
+56,
+14
+]
+}
+},
+{
+"id": "cbRiso06",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🥗",
+"n": "Farro con verdure al forno, ceci e tofu",
+"min": 40,
+"ing": [
+[
+"Farro",
+"R:65g F:50g"
+],
+[
+"Tofu naturale",
+"R:150g F:60g"
+],
+[
+"Ceci in scatola",
+"60 g"
+],
+[
+"Zucchine",
+"100 g"
+],
+[
+"Melanzane",
+"100 g"
+],
+[
+"Pomodorini",
+"100 g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Arrostisci le verdure a pezzi in forno a 200°.",
+"Lessa il farro.",
+"Unisci con ceci, tofu a cubetti e olio a crudo."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/farro-con-verdure-estive-al-forno/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+576,
+37,
+63,
+21
+],
+"F": [
+408,
+23,
+51,
+13
+]
+}
+},
+{
+"id": "cbRiso07",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🌈",
+"n": "Quinoa con patate dolci, ceci e edamame",
+"min": 35,
+"ing": [
+[
+"Quinoa",
+"R:60g F:50g"
+],
+[
+"Edamame sgranati",
+"R:120g F:60g"
+],
+[
+"Ceci in scatola",
+"R:80g F:60g"
+],
+[
+"Patate dolci",
+"R:120g F:80g"
+],
+[
+"Spinaci",
+"80 g"
+],
+[
+"Tahina",
+"R:8g F:5g"
+],
+[
+"Curcuma e paprika",
+"q.b."
+]
+],
+"steps": [
+"Arrostisci patate dolci e ceci con le spezie.",
+"Cuoci la quinoa sciacquata ed edamame.",
+"Componi la bowl con spinaci e tahina allungata con acqua."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/quinoa-con-ceci-speziati-e-patate-dolci-al-forno/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+637,
+34,
+89,
+16
+],
+"F": [
+452,
+23,
+66,
+11
+]
+}
+},
+{
+"id": "cbRiso08",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🍜",
+"n": "Pad thai di verdure e tofu",
+"min": 30,
+"ing": [
+[
+"Noodles di riso",
+"R:65g F:55g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Carote",
+"80 g"
+],
+[
+"Porri",
+"60 g"
+],
+[
+"Arachidi",
+"R:10g F:5g"
+],
+[
+"Salsa di soia",
+"R:15ml F:10ml"
+],
+[
+"Lime e coriandolo",
+"q.b."
+]
+],
+"steps": [
+"Ammolla i noodles.",
+"Rosola il tofu, poi le verdure a julienne.",
+"Salta con noodles, soia e lime; arachidi sopra."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pad-thai/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+586,
+33,
+68,
+20
+],
+"F": [
+387,
+18,
+57,
+10
+]
+}
+},
+{
+"id": "cbLeg01",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🍛",
+"n": "Miglio con lenticchie al cocco e curry",
+"min": 35,
+"ing": [
+[
+"Miglio",
+"R:50g F:20g"
+],
+[
+"Lenticchie in scatola",
+"R:150g F:120g"
+],
+[
+"Edamame sgranati",
+"R:120g F:80g"
+],
+[
+"Carote",
+"80 g"
+],
+[
+"Zucchine",
+"100 g"
+],
+[
+"Latte di cocco light",
+"R:40ml F:30ml"
+],
+[
+"Curry",
+"q.b."
+]
+],
+"steps": [
+"Cuoci il miglio in acqua salata.",
+"Stufa carote e zucchine con il curry.",
+"Aggiungi lenticchie, edamame e latte di cocco; servi sul miglio."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/miglio-con-verdure-e-lenticchie-al-latte-di-cocco-e-curry/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+545,
+33,
+78,
+12
+],
+"F": [
+351,
+22,
+49,
+8
+]
+}
+},
+{
+"id": "cbLeg02",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🫘",
+"n": "Curry di ceci, zucca e spinaci",
+"min": 35,
+"ing": [
+[
+"Riso basmati",
+"R:40g F:20g"
+],
+[
+"Ceci in scatola",
+"R:150g F:120g"
+],
+[
+"Tofu naturale",
+"R:150g F:60g"
+],
+[
+"Zucca",
+"150 g"
+],
+[
+"Spinaci",
+"80 g"
+],
+[
+"Latte di cocco light",
+"R:40ml F:30ml"
+],
+[
+"Curry e zenzero",
+"q.b."
+]
+],
+"steps": [
+"Cuoci la zucca con curry e zenzero.",
+"Aggiungi ceci, tofu e latte di cocco: 10 minuti.",
+"Spinaci alla fine; servi col riso."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/curry-di-verdure/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+609,
+38,
+68,
+20
+],
+"F": [
+378,
+22,
+45,
+11
+]
+}
+},
+{
+"id": "cbLeg03",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🧆",
+"n": "Polpette di lenticchie al sugo",
+"min": 40,
+"ing": [
+[
+"Lenticchie in scatola",
+"R:180g F:140g"
+],
+[
+"Granulare di soia (secco)",
+"R:30g F:12g"
+],
+[
+"Pangrattato",
+"R:20g F:15g"
+],
+[
+"Passata di pomodoro",
+"150 g"
+],
+[
+"Zucchine",
+"150 g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Frulla grossolanamente lenticchie, soia reidratata e pangrattato.",
+"Forma le polpette e passale in forno 15 minuti a 190°.",
+"Ripassale nel sugo; zucchine come contorno."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/polpette-di-lenticchie-al-sugo/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+452,
+35,
+58,
+7
+],
+"F": [
+332,
+22,
+44,
+7
+]
+}
+},
+{
+"id": "cbLeg04",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🍔",
+"n": "Burger di fagioli rossi e peperoni",
+"min": 35,
+"ing": [
+[
+"Fagioli rossi in scatola",
+"R:180g F:140g"
+],
+[
+"Granulare di soia (secco)",
+"R:30g F:12g"
+],
+[
+"Pangrattato",
+"R:30g F:20g"
+],
+[
+"Peperoni",
+"150 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Paprika",
+"q.b."
+]
+],
+"steps": [
+"Schiaccia i fagioli e uniscili a soia reidratata, metà peperoni tritati e pangrattato.",
+"Forma i burger e cuocili in padella 4 minuti per lato.",
+"Servi con i peperoni rimasti."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/burger-di-fagioli-rossi-e-peperoni/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+458,
+30,
+60,
+8
+],
+"F": [
+322,
+18,
+43,
+7
+]
+}
+},
+{
+"id": "cbLeg05",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🟤",
+"n": "Burger di cannellini e zucchine",
+"min": 35,
+"ing": [
+[
+"Fagioli cannellini in scatola",
+"R:180g F:140g"
+],
+[
+"Granulare di soia (secco)",
+"R:30g F:12g"
+],
+[
+"Pangrattato",
+"R:35g F:25g"
+],
+[
+"Zucchine",
+"200 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Timo",
+"q.b."
+]
+],
+"steps": [
+"Frulla i cannellini con la soia reidratata.",
+"Unisci zucchina grattugiata strizzata, pangrattato e timo.",
+"Cuoci in padella o in forno."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/burger-di-cannellini-e-barbabietola/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+466,
+32,
+60,
+8
+],
+"F": [
+330,
+20,
+43,
+7
+]
+}
+},
+{
+"id": "cbLeg06",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🌿",
+"n": "Farro con ceci, patate dolci e spinaci",
+"min": 35,
+"ing": [
+[
+"Farro",
+"R:50g F:15g"
+],
+[
+"Ceci in scatola",
+"120 g"
+],
+[
+"Tofu naturale",
+"R:150g F:60g"
+],
+[
+"Patate dolci",
+"80 g"
+],
+[
+"Spinaci",
+"80 g"
+],
+[
+"Tahina",
+"R:8g F:5g"
+],
+[
+"Salsa di soia",
+"10 ml"
+]
+],
+"steps": [
+"Lessa il farro.",
+"Arrostisci patate dolci a cubetti.",
+"Unisci ceci, tofu, spinaci; condisci con tahina e soia."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/farro-con-patate-dolci-ceci-e-spinacino/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+654,
+42,
+76,
+21
+],
+"F": [
+402,
+24,
+50,
+11
+]
+}
+},
+{
+"id": "cbLeg07",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🥬",
+"n": "Carote arrosto su lenticchie",
+"min": 40,
+"ing": [
+[
+"Lenticchie in scatola",
+"R:250g F:180g"
+],
+[
+"Tofu naturale",
+"R:150g F:50g"
+],
+[
+"Carote",
+"200 g"
+],
+[
+"Mandorle",
+"R:8g F:5g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Arrostisci le carote a bastoncini 25 minuti a 200°.",
+"Scalda le lenticchie con il tofu sbriciolato.",
+"Componi il piatto con mandorle e olio."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/carote-arrosto-su-letto-di-lenticchie-nere/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+608,
+42,
+59,
+23
+],
+"F": [
+390,
+23,
+45,
+13
+]
+}
+},
+{
+"id": "cbTofu01",
+"slot": "cbTofu",
+"p": "R",
+"we": false,
+"e": "🍱",
+"n": "Tofu teriyaki in padella",
+"min": 20,
+"ing": [
+[
+"Tofu naturale",
+"250 g"
+],
+[
+"Salsa di soia",
+"20 ml"
+],
+[
+"Sciroppo d'acero",
+"8 g"
+],
+[
+"Broccoli",
+"200 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Zenzero e aglio",
+"q.b."
+]
+],
+"steps": [
+"Rosola il tofu a fette.",
+"Versa soia, sciroppo, zenzero e aglio e lascia glassare.",
+"Salta i broccoli a parte."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/tofu-teriyaki-in-padella-secondo-piatto-vegan/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+457,
+40,
+18,
+26
+],
+"F": [
+457,
+40,
+18,
+26
+]
+}
+},
+{
+"id": "cbTofu02",
+"slot": "cbTofu",
+"p": "R",
+"we": false,
+"e": "🍬",
+"n": "Bocconcini di tofu in agrodolce",
+"min": 25,
+"ing": [
+[
+"Tofu naturale",
+"250 g"
+],
+[
+"Salsa di soia",
+"15 ml"
+],
+[
+"Sciroppo d'acero",
+"10 g"
+],
+[
+"Peperoni",
+"200 g"
+],
+[
+"Olio di sesamo",
+"5 ml"
+]
+],
+"steps": [
+"Rosola i cubetti di tofu nell’olio di sesamo.",
+"Aggiungi i peperoni.",
+"Sfuma con soia e sciroppo sciolti in poca acqua finché la salsa si addensa."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/bocconcini-di-tofu-in-agrodolce/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+449,
+36,
+21,
+26
+],
+"F": [
+449,
+36,
+21,
+26
+]
+}
+},
+{
+"id": "cbTofu03",
+"slot": "cbTofu",
+"p": "R",
+"we": false,
+"e": "🥜",
+"n": "Tempeh in salsa agrodolce di arachidi",
+"min": 25,
+"ing": [
+[
+"Tempeh",
+"180 g"
+],
+[
+"Burro di arachidi",
+"8 g"
+],
+[
+"Salsa di soia",
+"15 ml"
+],
+[
+"Sciroppo d'acero",
+"8 g"
+],
+[
+"Zucchine",
+"200 g"
+],
+[
+"Lime",
+"q.b."
+]
+],
+"steps": [
+"Scotta il tempeh a fette sulla piastra.",
+"Mescola burro di arachidi, soia, sciroppo e lime.",
+"Zucchine grigliate a fianco, salsa sopra."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/tempeh-alla-piastra-con-salsa-agrodolce-ricetta-vegan-e-senza-glutine/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+442,
+40,
+25,
+22
+],
+"F": [
+442,
+40,
+25,
+22
+]
+}
+},
+{
+"id": "cbTofu04",
+"slot": "cbTofu",
+"p": "R",
+"we": false,
+"e": "🍢",
+"n": "Spiedini di tempeh e verdure",
+"min": 35,
+"ing": [
+[
+"Tempeh",
+"180 g"
+],
+[
+"Peperoni",
+"150 g"
+],
+[
+"Patate dolci",
+"80 g"
+],
+[
+"Salsa di soia",
+"15 ml"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Marina il tempeh a cubi in soia e olio.",
+"Infilza con peperoni e patate dolci già sbollentate.",
+"In forno 20 minuti a 200°."
+],
+"note": "Versione senza il cavolfiore dell’originale.",
+"src": "https://www.cucinabotanica.com/ricette/spiedini-di-tempeh-e-verdure-al-forno/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+498,
+38,
+38,
+24
+],
+"F": [
+498,
+38,
+38,
+24
+]
+}
+},
+{
+"id": "cbTofu05",
+"slot": "cbTofu",
+"p": "R",
+"we": false,
+"e": "🍳",
+"n": "Tofu in padella con verdure",
+"min": 15,
+"ing": [
+[
+"Tofu naturale",
+"250 g"
+],
+[
+"Salsa di soia",
+"15 ml"
+],
+[
+"Zucchine",
+"150 g"
+],
+[
+"Funghi",
+"100 g"
+],
+[
+"Olio di sesamo",
+"5 ml"
+]
+],
+"steps": [
+"Asciuga bene il tofu e taglialo a cubi.",
+"Rosolalo con l’olio di sesamo.",
+"Aggiungi verdure e soia."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/come-cuocere-il-tofu-in-padella/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+415,
+39,
+9,
+25
+],
+"F": [
+415,
+39,
+9,
+25
+]
+}
+},
+{
+"id": "cbVel01",
+"slot": "cbVel",
+"p": "F",
+"we": false,
+"e": "🎃",
+"n": "Vellutata di zucca e zenzero",
+"min": 30,
+"ing": [
+[
+"Zucca",
+"R:0 F:300g"
+],
+[
+"Porri",
+"R:0 F:50g"
+],
+[
+"Zenzero",
+"q.b."
+],
+[
+"Tofu naturale",
+"R:0 F:100g"
+],
+[
+"Parmigiano",
+"R:0 F:10g"
+],
+[
+"Semi di zucca",
+"R:0 F:5g"
+]
+],
+"steps": [
+"Cuoci le verdure a pezzi nel brodo vegetale finché sono tenere.",
+"Frulla con il frullatore a immersione.",
+"Completa con tofu rosolato, parmigiano e semi di zucca."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/vellutata-di-zucca-e-zenzero-ricetta-facile-confortevole-e-vegan/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+0,
+0,
+0,
+0
+],
+"F": [
+290,
+22,
+17,
+14
+]
+}
+},
+{
+"id": "cbVel02",
+"slot": "cbVel",
+"p": "F",
+"we": false,
+"e": "🍄",
+"n": "Vellutata di funghi e patate",
+"min": 30,
+"ing": [
+[
+"Funghi",
+"R:0 F:200g"
+],
+[
+"Patate",
+"R:0 F:100g"
+],
+[
+"Porri",
+"R:0 F:50g"
+],
+[
+"Tofu naturale",
+"R:0 F:100g"
+],
+[
+"Parmigiano",
+"R:0 F:10g"
+],
+[
+"Semi di zucca",
+"R:0 F:5g"
+]
+],
+"steps": [
+"Cuoci le verdure a pezzi nel brodo vegetale finché sono tenere.",
+"Frulla con il frullatore a immersione.",
+"Completa con tofu rosolato, parmigiano e semi di zucca."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/vellutata-di-funghi-e-patate-ricetta-vegana-facile-e-gustosa/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+0,
+0,
+0,
+0
+],
+"F": [
+340,
+28,
+25,
+14
+]
+}
+},
+{
+"id": "cbVel03",
+"slot": "cbVel",
+"p": "F",
+"we": false,
+"e": "🟣",
+"n": "Vellutata di patate e finocchi",
+"min": 30,
+"ing": [
+[
+"Patate",
+"R:0 F:120g"
+],
+[
+"Finocchi",
+"R:0 F:200g"
+],
+[
+"Cipolla",
+"R:0 F:40g"
+],
+[
+"Tofu naturale",
+"R:0 F:100g"
+],
+[
+"Parmigiano",
+"R:0 F:10g"
+],
+[
+"Semi di zucca",
+"R:0 F:5g"
+]
+],
+"steps": [
+"Cuoci le verdure a pezzi nel brodo vegetale finché sono tenere.",
+"Frulla con il frullatore a immersione.",
+"Completa con tofu rosolato, parmigiano e semi di zucca."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/vellutata-di-patate-e-cavolo-rosso-con-finocchi-gratinati/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+0,
+0,
+0,
+0
+],
+"F": [
+328,
+23,
+28,
+13
+]
+}
+},
+{
+"id": "cbDol01",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍫",
+"n": "Mousse di cacao e avocado",
+"min": 10,
+"ing": [
+[
+"Avocado",
+"60 g"
+],
+[
+"Cacao amaro",
+"10 g"
+],
+[
+"Sciroppo d'acero",
+"20 g"
+],
+[
+"Cannella e vaniglia",
+"q.b."
+]
+],
+"steps": [
+"Frulla avocado, cacao, sciroppo e un goccio d’acqua fino a ottenere una crema.",
+"Riposo in frigo 30 minuti."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/mousse-di-cacao-e-avocado/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+184,
+3,
+16,
+11
+],
+"F": [
+184,
+3,
+16,
+11
+]
+}
+},
+{
+"id": "cbDol02",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "☕",
+"n": "Tiramisù vegetale al bicchiere",
+"min": 20,
+"ing": [
+[
+"Biscotti secchi",
+"30 g"
+],
+[
+"Yogurt di soia",
+"100 g"
+],
+[
+"Anacardi",
+"15 g"
+],
+[
+"Sciroppo d'acero",
+"10 g"
+],
+[
+"Cacao amaro",
+"5 g"
+],
+[
+"Caffè",
+"30 ml"
+]
+],
+"steps": [
+"Ammolla gli anacardi in acqua calda 20 minuti e frullali con yogurt e sciroppo.",
+"Alterna nel bicchiere biscotti bagnati nel caffè e crema.",
+"Cacao sopra e frigo qualche ora."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/tiramisu-vegano/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+309,
+10,
+36,
+14
+],
+"F": [
+309,
+10,
+36,
+14
+]
+}
+},
+{
+"id": "cbDol03",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍎",
+"n": "Crumble di mele",
+"min": 35,
+"ing": [
+[
+"Mele",
+"150 g"
+],
+[
+"Farina integrale",
+"25 g"
+],
+[
+"Fiocchi d'avena",
+"10 g"
+],
+[
+"Olio di semi",
+"8 ml"
+],
+[
+"Sciroppo d'acero",
+"10 g"
+],
+[
+"Cannella",
+"q.b."
+]
+],
+"steps": [
+"Metti le mele a pezzetti con la cannella in una cocotte.",
+"Sbriciola farina, avena, olio e sciroppo sopra.",
+"In forno 25 minuti a 180°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/torta-crumble-di-mele/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+298,
+5,
+49,
+10
+],
+"F": [
+298,
+5,
+49,
+10
+]
+}
+},
+{
+"id": "cbDol04",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍪",
+"n": "Cookies di avena (2 a testa)",
+"min": 25,
+"ing": [
+[
+"Fiocchi d'avena",
+"25 g"
+],
+[
+"Mandorle",
+"10 g"
+],
+[
+"Cioccolato fondente 70%",
+"10 g"
+],
+[
+"Sciroppo d'acero",
+"15 g"
+],
+[
+"Olio di semi",
+"5 ml"
+]
+],
+"steps": [
+"Mescola tutto, con le mandorle e il cioccolato tritati.",
+"Forma i biscotti con le mani umide.",
+"In forno 12 minuti a 180°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/cookies-di-fiocchi-di-avena-senza-glutine/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+294,
+6,
+29,
+17
+],
+"F": [
+294,
+6,
+29,
+17
+]
+}
+},
+{
+"id": "cbDol05",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍌",
+"n": "Banana bread monoporzione",
+"min": 30,
+"ing": [
+[
+"Banana",
+"80 g"
+],
+[
+"Farina integrale",
+"30 g"
+],
+[
+"Bevanda di soia",
+"20 ml"
+],
+[
+"Cioccolato fondente 70%",
+"10 g"
+],
+[
+"Lievito per dolci e cannella",
+"q.b."
+]
+],
+"steps": [
+"Schiaccia la banana e unisci farina, bevanda di soia, lievito e cannella.",
+"Versa in uno stampino, cioccolato sopra.",
+"In forno 20 minuti a 180°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/banana-bread-con-farina-semintegrale/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+239,
+6,
+41,
+6
+],
+"F": [
+239,
+6,
+41,
+6
+]
+}
+},
+{
+"id": "cbDol06",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍓",
+"n": "Budino di chia ai frutti di bosco e cioccolato",
+"min": 5,
+"ing": [
+[
+"Bevanda di soia",
+"120 ml"
+],
+[
+"Yogurt di soia",
+"60 g"
+],
+[
+"Frutti di bosco",
+"80 g"
+],
+[
+"Cioccolato fondente 70%",
+"10 g"
+],
+[
+"Semi di chia",
+"12 g"
+]
+],
+"steps": [
+"La sera prima mescola bevanda, yogurt e chia.",
+"Lascia in frigo.",
+"Servi con frutti di bosco caldi e cioccolato a scaglie."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/budino-di-semi-di-chia-con-frutta-fresca-vegan/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+229,
+10,
+17,
+12
+],
+"F": [
+229,
+10,
+17,
+12
+]
+}
+},
+{
+"id": "cbPasta09",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🍇",
+"n": "Pasta con zucchine, uvetta, pinoli e tofu",
+"min": 25,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Zucchine",
+"200 g"
+],
+[
+"Uvetta",
+"10 g"
+],
+[
+"Pinoli",
+"R:8g F:5g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Peperoncino",
+"q.b."
+]
+],
+"steps": [
+"Ammolla l’uvetta in acqua calda.",
+"Salta le zucchine con il peperoncino e il tofu sbriciolato.",
+"Unisci pasta, uvetta e pinoli tostati."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-con-zucchine-uvetta-e-pinoli/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+619,
+37,
+61,
+27
+],
+"F": [
+435,
+22,
+52,
+17
+]
+}
+},
+{
+"id": "cbPasta10",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🍅",
+"n": "Pasta ai quattro pomodori con soia",
+"min": 30,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Granulare di soia (secco)",
+"R:35g F:15g"
+],
+[
+"Pomodorini",
+"200 g"
+],
+[
+"Passata di pomodoro",
+"100 g"
+],
+[
+"Pomodori secchi",
+"10 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Basilico",
+"q.b."
+]
+],
+"steps": [
+"Reidrata la soia.",
+"Cuoci pomodorini, pomodori secchi a pezzi e passata con la soia 15 minuti.",
+"Salta la pasta e aggiungi il basilico."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-ai-4-pomodori/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+476,
+31,
+68,
+8
+],
+"F": [
+374,
+19,
+57,
+8
+]
+}
+},
+{
+"id": "cbPasta11",
+"slot": "cbPasta",
+"p": "RF",
+"we": false,
+"e": "🫑",
+"n": "Pasta al sugo di peperoni con tofu",
+"min": 30,
+"ing": [
+[
+"Pasta integrale",
+"R:70g F:60g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Peperoni",
+"200 g"
+],
+[
+"Cipolla",
+"50 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Basilico e pepe",
+"q.b."
+]
+],
+"steps": [
+"Stufa peperoni e cipolla finché sono morbidi.",
+"Frullane metà con il basilico.",
+"Rosola il tofu e condisci la pasta con crema e pezzi."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pasta-al-sugo-di-peperoni-una-ricetta-estiva-facile-ed-economica/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+571,
+35,
+61,
+22
+],
+"F": [
+407,
+21,
+52,
+14
+]
+}
+},
+{
+"id": "cbRiso09",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🌰",
+"n": "Risotto zucca e castagne con soia",
+"min": 40,
+"ing": [
+[
+"Riso Carnaroli",
+"R:55g F:45g"
+],
+[
+"Granulare di soia (secco)",
+"R:35g F:15g"
+],
+[
+"Zucca",
+"200 g"
+],
+[
+"Castagne lessate",
+"R:40g F:30g"
+],
+[
+"Parmigiano",
+"10 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Rosmarino e brodo",
+"q.b."
+]
+],
+"steps": [
+"Cuoci zucca e riso con il brodo.",
+"Aggiungi soia reidratata e castagne sbriciolate.",
+"Manteca con parmigiano e rosmarino."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/risotto-con-zucca-e-castagne/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+488,
+27,
+72,
+9
+],
+"F": [
+373,
+16,
+56,
+9
+]
+}
+},
+{
+"id": "cbRiso10",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🍲",
+"n": "Ramen di verdure e tofu",
+"min": 35,
+"ing": [
+[
+"Noodles di riso",
+"R:60g F:50g"
+],
+[
+"Tofu naturale",
+"R:180g F:80g"
+],
+[
+"Funghi",
+"150 g"
+],
+[
+"Edamame sgranati",
+"R:60g F:40g"
+],
+[
+"Salsa di soia",
+"R:15ml F:10ml"
+],
+[
+"Brodo vegetale, zenzero, cipollotto",
+"q.b."
+]
+],
+"steps": [
+"Scalda il brodo con zenzero e soia.",
+"Rosola funghi e tofu in padella.",
+"Cuoci i noodles, mettili nella ciotola con brodo, tofu, funghi ed edamame."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/ramen-vegano/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+561,
+40,
+60,
+18
+],
+"F": [
+368,
+24,
+48,
+9
+]
+}
+},
+{
+"id": "cbRiso11",
+"slot": "cbRiso",
+"p": "RF",
+"we": false,
+"e": "🟤",
+"n": "Riso rosso con ceci al curry",
+"min": 40,
+"ing": [
+[
+"Riso integrale",
+"R:55g F:45g"
+],
+[
+"Ceci in scatola",
+"R:80g F:60g"
+],
+[
+"Tofu naturale",
+"R:150g F:60g"
+],
+[
+"Spinaci",
+"100 g"
+],
+[
+"Pomodorini",
+"100 g"
+],
+[
+"Latte di cocco light",
+"R:40ml F:30ml"
+],
+[
+"Curry",
+"q.b."
+]
+],
+"steps": [
+"Lessa il riso.",
+"Cuoci pomodorini, ceci e tofu con curry e latte di cocco.",
+"Aggiungi gli spinaci alla fine e servi sul riso."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/riso-rosso-integrale-con-ceci-al-curry/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+556,
+34,
+65,
+19
+],
+"F": [
+374,
+20,
+52,
+10
+]
+}
+},
+{
+"id": "cbLeg08",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "⚫",
+"n": "Burger di riso e fagioli neri",
+"min": 40,
+"ing": [
+[
+"Riso integrale",
+"R:30g F:20g"
+],
+[
+"Fagioli neri in scatola",
+"R:180g F:130g"
+],
+[
+"Granulare di soia (secco)",
+"R:30g F:10g"
+],
+[
+"Pangrattato",
+"15 g"
+],
+[
+"Zucchine",
+"200 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Paprika affumicata",
+"q.b."
+]
+],
+"steps": [
+"Lessa il riso e schiaccialo con i fagioli.",
+"Unisci soia reidratata, pangrattato e paprika.",
+"Cuoci i burger in padella; zucchine grigliate a fianco."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/burger-di-riso-e-fagioli-neri-vegan-e-senza-glutine/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+491,
+32,
+68,
+8
+],
+"F": [
+344,
+19,
+49,
+7
+]
+}
+},
+{
+"id": "cbLeg09",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🧆",
+"n": "Burger di ceci e patate",
+"min": 40,
+"ing": [
+[
+"Ceci in scatola",
+"R:150g F:120g"
+],
+[
+"Patate",
+"R:100g F:80g"
+],
+[
+"Granulare di soia (secco)",
+"R:30g F:12g"
+],
+[
+"Pangrattato",
+"15 g"
+],
+[
+"Zucchine",
+"150 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Salvia e rosmarino",
+"q.b."
+]
+],
+"steps": [
+"Lessa le patate e schiacciale con i ceci.",
+"Aggiungi soia reidratata, zucchina grattugiata, erbe e pangrattato.",
+"In forno 20 minuti a 190°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/burger-di-ceci-e-patate/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+485,
+31,
+62,
+10
+],
+"F": [
+371,
+20,
+50,
+9
+]
+}
+},
+{
+"id": "cbLeg10",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🍆",
+"n": "Polpette di melanzane e cannellini",
+"min": 45,
+"ing": [
+[
+"Melanzane",
+"200 g"
+],
+[
+"Fagioli cannellini in scatola",
+"R:180g F:140g"
+],
+[
+"Granulare di soia (secco)",
+"R:30g F:12g"
+],
+[
+"Pangrattato",
+"R:30g F:20g"
+],
+[
+"Passata di pomodoro",
+"120 g"
+],
+[
+"Olio EVO",
+"5 ml"
+]
+],
+"steps": [
+"Cuoci le melanzane in forno o microonde e strizzale.",
+"Frulla con cannellini, soia reidratata e pangrattato.",
+"Forma le polpette, inforna 20 minuti e servi col sugo."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/polpette-di-melanzane/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+487,
+33,
+63,
+8
+],
+"F": [
+352,
+20,
+46,
+8
+]
+}
+},
+{
+"id": "cbLeg11",
+"slot": "cbLeg",
+"p": "RF",
+"we": false,
+"e": "🍅",
+"n": "Pomodori ripieni di riso e ceci",
+"min": 50,
+"ing": [
+[
+"Riso integrale",
+"R:40g F:20g"
+],
+[
+"Ceci in scatola",
+"R:120g F:100g"
+],
+[
+"Tofu naturale",
+"R:150g F:60g"
+],
+[
+"Pomodorini",
+"250 g"
+],
+[
+"Pomodori secchi",
+"10 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Basilico",
+"q.b."
+]
+],
+"steps": [
+"Svuota pomodori grandi (stesso peso dei pomodorini indicati).",
+"Mescola riso lessato, ceci, tofu e pomodori secchi.",
+"Riempi e inforna 25 minuti a 190°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pomodori-ripieni-vegan/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+583,
+34,
+64,
+22
+],
+"F": [
+374,
+19,
+44,
+13
+]
+}
+},
+{
+"id": "cbTofu06",
+"slot": "cbTofu",
+"p": "R",
+"we": false,
+"e": "🟤",
+"n": "Polpette di soia",
+"min": 35,
+"ing": [
+[
+"Granulare di soia (secco)",
+"60 g"
+],
+[
+"Pomodori secchi",
+"10 g"
+],
+[
+"Pangrattato",
+"15 g"
+],
+[
+"Salsa di soia",
+"10 ml"
+],
+[
+"Zucchine",
+"200 g"
+],
+[
+"Olio EVO",
+"10 ml"
+]
+],
+"steps": [
+"Reidrata la soia nel brodo e strizzala bene.",
+"Frulla con pomodori secchi, salsa di soia e pangrattato.",
+"Forma le polpette e cuocile in padella; zucchine a fianco."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/polpette-di-soia/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+400,
+36,
+33,
+12
+],
+"F": [
+400,
+36,
+33,
+12
+]
+}
+},
+{
+"id": "cbMer01",
+"slot": "cbMer",
+"p": "RF",
+"we": false,
+"e": "🥞",
+"n": "Pancake integrali alla banana",
+"min": 15,
+"ing": [
+[
+"Farina integrale",
+"30 g"
+],
+[
+"Bevanda di soia",
+"60 ml"
+],
+[
+"Banana",
+"40 g"
+],
+[
+"Lievito per dolci e cannella",
+"q.b."
+]
+],
+"steps": [
+"Frulla tutto.",
+"Cuoci piccoli pancake in padella antiaderente, 1 minuto per lato."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pancake-vegani-e-integrali/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+161,
+6,
+30,
+2
+],
+"F": [
+161,
+6,
+30,
+2
+]
+}
+},
+{
+"id": "cbMer02",
+"slot": "cbMer",
+"p": "RF",
+"we": false,
+"e": "🌾",
+"n": "Barrette di avena e datteri",
+"min": 20,
+"ing": [
+[
+"Fiocchi d'avena",
+"20 g"
+],
+[
+"Datteri",
+"20 g"
+],
+[
+"Mandorle",
+"8 g"
+],
+[
+"Cannella",
+"q.b."
+]
+],
+"steps": [
+"Frulla i datteri con un goccio d’acqua calda.",
+"Impasta con avena e mandorle tritate, compatta e tieni in frigo 1 ora."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/barrette-di-avena-frutta-secca-e-datteri/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+178,
+5,
+25,
+6
+],
+"F": [
+178,
+5,
+25,
+6
+]
+}
+},
+{
+"id": "cbMer03",
+"slot": "cbMer",
+"p": "RF",
+"we": false,
+"e": "🍪",
+"n": "Cookies al burro di arachidi",
+"min": 20,
+"ing": [
+[
+"Fiocchi d'avena",
+"20 g"
+],
+[
+"Burro di arachidi",
+"12 g"
+],
+[
+"Banana",
+"30 g"
+]
+],
+"steps": [
+"Frulla l’avena a farina.",
+"Impasta con banana e burro di arachidi.",
+"In forno 12 minuti a 180°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/cookies-al-burro-di-arachidi-senza-glutine/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+173,
+6,
+21,
+7
+],
+"F": [
+173,
+6,
+21,
+7
+]
+}
+},
+{
+"id": "cbMer04",
+"slot": "cbMer",
+"p": "RF",
+"we": false,
+"e": "🫓",
+"n": "Hummus di zucca con pane tostato",
+"min": 15,
+"ing": [
+[
+"Ceci in scatola",
+"50 g"
+],
+[
+"Zucca",
+"60 g"
+],
+[
+"Tahina",
+"8 g"
+],
+[
+"Pane integrale",
+"30 g"
+],
+[
+"Limone e salvia",
+"q.b."
+]
+],
+"steps": [
+"Frulla ceci, zucca cotta, tahina e limone.",
+"Spalma sul pane caldo."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/hummus-zucca-e-canapa/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+195,
+8,
+25,
+6
+],
+"F": [
+195,
+8,
+25,
+6
+]
+}
+},
+{
+"id": "cbMer05",
+"slot": "cbMer",
+"p": "RF",
+"we": false,
+"e": "🧁",
+"n": "Muffin mela e cannella",
+"min": 35,
+"ing": [
+[
+"Mele",
+"60 g"
+],
+[
+"Farina integrale",
+"30 g"
+],
+[
+"Sciroppo d'acero",
+"10 g"
+],
+[
+"Olio di semi",
+"5 ml"
+],
+[
+"Lievito per dolci e cannella",
+"q.b."
+]
+],
+"steps": [
+"Mescola farina, lievito, sciroppo, olio e un goccio d’acqua.",
+"Unisci la mela a dadini.",
+"In forno 25 minuti a 180° (prepara più porzioni insieme)."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/muffin-mele-e-cannella-ricetta-vegana-super-gustosa/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+204,
+4,
+34,
+6
+],
+"F": [
+204,
+4,
+34,
+6
+]
+}
+},
+{
+"id": "cbMerLC01",
+"slot": "cbMerLC",
+"p": "RF",
+"we": false,
+"e": "🥕",
+"n": "Spalmabile di tofu con finocchi",
+"min": 10,
+"ing": [
+[
+"Tofu naturale",
+"100 g"
+],
+[
+"Anacardi",
+"8 g"
+],
+[
+"Finocchi",
+"150 g"
+],
+[
+"Limone e lievito alimentare",
+"q.b."
+]
+],
+"steps": [
+"Frulla tofu, anacardi, limone e un goccio d’acqua.",
+"Intingi i finocchi a spicchi."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/formaggio-spalmabile-di-tofu/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+189,
+16,
+6,
+12
+],
+"F": [
+189,
+16,
+6,
+12
+]
+}
+},
+{
+"id": "cbMerLC02",
+"slot": "cbMerLC",
+"p": "RF",
+"we": false,
+"e": "🍅",
+"n": "Pesto rosso di tofu con carote",
+"min": 10,
+"ing": [
+[
+"Tofu naturale",
+"80 g"
+],
+[
+"Mandorle",
+"10 g"
+],
+[
+"Pomodori secchi",
+"8 g"
+],
+[
+"Carote",
+"100 g"
+]
+],
+"steps": [
+"Frulla tofu, mandorle e pomodori secchi con poca acqua.",
+"Servi con bastoncini di carota."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/pesto-rosso-di-pomodori-secchi-con-tofu/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+216,
+14,
+13,
+12
+],
+"F": [
+216,
+14,
+13,
+12
+]
+}
+},
+{
+"id": "cbMerLC03",
+"slot": "cbMerLC",
+"p": "RF",
+"we": false,
+"e": "🥬",
+"n": "Chips di cavolo nero e mandorle",
+"min": 25,
+"ing": [
+[
+"Cavolo nero",
+"100 g"
+],
+[
+"Mandorle",
+"15 g"
+],
+[
+"Olio EVO",
+"5 ml"
+],
+[
+"Peperoncino",
+"q.b."
+]
+],
+"steps": [
+"Asciuga bene le foglie senza costa e ungile.",
+"In forno 12-15 minuti a 150°.",
+"Mandorle a parte."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/chips-di-cavolo-nero/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+170,
+6,
+5,
+14
+],
+"F": [
+170,
+6,
+5,
+14
+]
+}
+},
+{
+"id": "cbMerLC04",
+"slot": "cbMerLC",
+"p": "RF",
+"we": false,
+"e": "🍆",
+"n": "Babaganoush con cetrioli",
+"min": 40,
+"ing": [
+[
+"Melanzane",
+"200 g"
+],
+[
+"Tahina",
+"12 g"
+],
+[
+"Cetrioli",
+"150 g"
+],
+[
+"Aglio, limone, menta",
+"q.b."
+]
+],
+"steps": [
+"Arrostisci la melanzana intera 35 minuti.",
+"Frulla la polpa con tahina e limone.",
+"Servi con i cetrioli."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/babaganoush-la-ricetta-originale/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+129,
+6,
+9,
+8
+],
+"F": [
+129,
+6,
+9,
+8
+]
+}
+},
+{
+"id": "cbDol07",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍫",
+"n": "Brownie in tazza",
+"min": 10,
+"ing": [
+[
+"Farina integrale",
+"25 g"
+],
+[
+"Cacao amaro",
+"10 g"
+],
+[
+"Sciroppo d'acero",
+"15 g"
+],
+[
+"Bevanda di soia",
+"50 ml"
+],
+[
+"Cioccolato fondente 70%",
+"10 g"
+]
+],
+"steps": [
+"Mescola tutto in una tazza.",
+"Cuoci al microonde 60-80 secondi: deve restare morbido."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/vegan-brownie-ricetta-senza-glutine/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+237,
+8,
+32,
+8
+],
+"F": [
+237,
+8,
+32,
+8
+]
+}
+},
+{
+"id": "cbDol08",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🍐",
+"n": "Tortino cioccolato e pere",
+"min": 30,
+"ing": [
+[
+"Pere",
+"80 g"
+],
+[
+"Farina integrale",
+"30 g"
+],
+[
+"Cacao amaro",
+"8 g"
+],
+[
+"Sciroppo d'acero",
+"15 g"
+],
+[
+"Bevanda di soia",
+"40 ml"
+]
+],
+"steps": [
+"Mescola gli ingredienti secchi con sciroppo e bevanda.",
+"Unisci la pera a cubetti.",
+"In forno 20 minuti a 180°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/torta-doppio-cioccolato-e-pere/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+225,
+7,
+41,
+4
+],
+"F": [
+225,
+7,
+41,
+4
+]
+}
+},
+{
+"id": "cbDol09",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🥐",
+"n": "Strudel di mele veloce",
+"min": 35,
+"ing": [
+[
+"Pasta sfoglia",
+"40 g"
+],
+[
+"Mele",
+"100 g"
+],
+[
+"Uvetta",
+"8 g"
+],
+[
+"Noci",
+"8 g"
+],
+[
+"Cannella",
+"q.b."
+]
+],
+"steps": [
+"Salta le mele con uvetta e cannella.",
+"Arrotola nella sfoglia con le noci.",
+"In forno 20 minuti a 190°."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/strudel-di-mele-integrale-e-vegan/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+308,
+4,
+36,
+17
+],
+"F": [
+308,
+4,
+36,
+17
+]
+}
+},
+{
+"id": "cbDol10",
+"slot": "cbDol",
+"p": "RF",
+"we": true,
+"e": "🟫",
+"n": "Salame di cioccolato (2 fette)",
+"min": 15,
+"ing": [
+[
+"Biscotti secchi",
+"25 g"
+],
+[
+"Cioccolato fondente 70%",
+"20 g"
+],
+[
+"Mandorle",
+"5 g"
+],
+[
+"Bevanda di soia",
+"10 ml"
+]
+],
+"steps": [
+"Sciogli il cioccolato con la bevanda.",
+"Unisci biscotti spezzati e mandorle.",
+"Arrotola nella pellicola e frigo 3 ore."
+],
+"note": "",
+"src": "https://www.cucinabotanica.com/ricette/salame-di-cioccolato-vegano/",
+"srcN": "Cucina Botanica",
+"cb": 1,
+"m": {
+"R": [
+257,
+5,
+26,
+15
+],
+"F": [
+257,
+5,
+26,
+15
+]
+}
 }
 ]
