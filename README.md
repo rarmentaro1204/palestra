@@ -23,9 +23,9 @@ Le foto degli esercizi nuovi (chest press, panca inclinata manubri, rotazioni es
 
 `diet/src/ricette.py` genera `ric.json` (109 ricette). Le idee vengono da GialloZafferano, dai blog di GialloZafferano e da Fatto in casa da Benedetta: non copiamo testi né foto, le dosi sono quelle del piano e i passaggi sono riscritti in versione leggera; ogni ricetta ha il link all'originale (`src`).
 
-### Scegli il pranzo
+### Scegli pranzo e cena
 
-Il pranzo si sceglie il giorno prima: su Oggi c'è la scheda “Pranzo di domani” (la domenica porta al lunedì). Si può scegliere anche dalla scheda del pranzo di qualsiasi giorno. Tre passi: 1) carbo e base proteica di Berto, 2) quelli di Pesca (anche “Come Berto”; “Salta” se qualcuno non pranza a casa), 3) le ricette: prima quelle uguali per tutti e due (dosi diverse), poi solo Berto e solo Pesca. `diet/src/ric_tags.py` (usato da `build.py`) etichetta ogni ricetta di pranzo/cena con la base proteica principale (quella che pesa almeno il 35% delle proteine o è nel nome; il formaggio solo se non c'è altro), carboidrato principale e kcal/macro per persona. Le ricette senza carbo si possono abbinare al carbo scelto “a parte”. La ricetta scelta sostituisce il pranzo del piano con le dosi adattate alle kcal del giorno (`S.pranzi[chi][data]`), segna il pranzo come mangiato e non viene riproposta per 14 giorni.
+Pranzo e cena si scelgono il giorno prima: su Oggi c'è la scheda “Domani” con pranzo e cena (la domenica porta al lunedì). Si può scegliere anche dalla scheda del pranzo o della cena di qualsiasi giorno. Tre passi: 1) carbo e base proteica di Berto, 2) quelli di Pesca (anche “Come Berto”; “Salta” se qualcuno non pranza a casa), 3) le ricette: prima quelle uguali per tutti e due (dosi diverse), poi solo Berto e solo Pesca. `diet/src/ric_tags.py` (usato da `build.py`) etichetta ogni ricetta di pranzo/cena con la base proteica principale (quella che pesa almeno il 35% delle proteine o è nel nome; il formaggio solo se non c'è altro), carboidrato principale e kcal/macro per persona. Le ricette senza carbo si possono abbinare al carbo scelto “a parte”. La ricetta scelta sostituisce il pranzo del piano con le dosi adattate alle kcal del giorno (`S.pranzi` / `S.cene` `[chi][data]`), segna il pranzo come mangiato e non viene riproposta per 14 giorni, né a pranzo né a cena.
 
 ## Alimenti
 
