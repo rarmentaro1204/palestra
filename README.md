@@ -25,7 +25,7 @@ Le foto degli esercizi nuovi (chest press, panca inclinata manubri, rotazioni es
 
 ### Scegli il pranzo
 
-Sulla scheda del pranzo, “Scegli cosa mangio”: scegli il carboidrato che hai in casa (o “Niente carbo”) e la base proteica, e l'app propone le ricette dell'archivio adatte. `diet/src/ric_tags.py` (usato da `build.py`) etichetta ogni ricetta di pranzo/cena con base proteica, carboidrato principale e kcal/macro per persona. Le ricette senza carbo si possono abbinare al carbo scelto “a parte”. La ricetta scelta sostituisce il pranzo del piano con le dosi adattate alle kcal del giorno (`S.pranzi[chi][data]`), segna il pranzo come mangiato e non viene riproposta per 14 giorni.
+Sulla scheda del pranzo, “Scegli cosa mangio” apre tre passi: 1) carbo e base proteica di Berto, 2) quelli di Pesca (anche “Come Berto” o “non pranza a casa”), 3) le ricette: prima quelle uguali per tutti e due (dosi diverse), poi solo Berto e solo Pesca. `diet/src/ric_tags.py` (usato da `build.py`) etichetta ogni ricetta di pranzo/cena con base proteica, carboidrato principale e kcal/macro per persona. Le ricette senza carbo si possono abbinare al carbo scelto “a parte”. La ricetta scelta sostituisce il pranzo del piano con le dosi adattate alle kcal del giorno (`S.pranzi[chi][data]`), segna il pranzo come mangiato e non viene riproposta per 14 giorni.
 
 ## Alimenti
 
