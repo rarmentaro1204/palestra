@@ -353,11 +353,13 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
       ex: [{ id: 'mob', name: 'Cat cow + circonduzioni', fields: [], yt: 'C3i9Rh7PGy4' }] }; }
   function CARDIO() { return { id: 'cardio', title: 'Cardio a intervalli (facoltativo)', sets: 1, rest: 0, cue: '10-15 minuti di cyclette o camminata in salita a un ritmo in cui riesci ancora a parlare. Se hai poco tempo: 8 minuti, 1 minuto forte e 1 facile.',
       ex: [{ id: 'cardio', name: 'Cardio', range: '10-15', fields: ['min'] }] }; }
-  function SS(id, title, sets, rest, cue, a, b) { return { id: id, title: title, tag: 'Superserie', sets: sets, rest: rest, cue: cue, ex: [a, b] }; }
+  function SS(id, title, sets, rest, cue, a, b, c) { return { id: id, title: title, tag: c ? 'Triset' : 'Superserie', sets: sets, rest: rest, cue: cue, ex: c ? [a, b, c] : [a, b] }; }
   /* Scheda nov 2026 (2): parte alta in priorità, gambe a mantenimento.
      Parte alta 3 volte a settimana e per prima; panca 2 volte (pesante il martedì, tecnica il venerdì);
      gambe circa la metà delle serie di prima ma con carichi alti (bastano per mantenere forza e muscolo);
-     stabilizzatori: cuffia dei rotatori, scapole, core anti-rotazione, presa. */
+     stabilizzatori: cuffia dei rotatori, scapole, core anti-rotazione, presa.
+     Dic 2026: avambracci (reverse curl, giovedì), lombari (iperestensioni martedì e giovedì, stacco rumeno venerdì)
+     e stabilizzatori del tronco (suitcase carry martedì, Pallof giovedì, farmer walk venerdì). */
   var DAYS = {
     A: { name: 'Giorno A', sub: 'Panca pesante e dorso', dow: 2, plan: [
       MOB(),
@@ -373,6 +375,9 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
       SS('a4', 'Face pull + Rotazioni esterne', 3, 60, 'Stabilizzatori della spalla. Face pull alla fronte, gomiti alti. Rotazioni esterne al cavo: gomito attaccato al fianco (con un asciugamano), carico leggero e lento.',
         { id: 'facepull', label: 'D1', name: 'Face pull', range: '12-15' },
         { id: 'extrot', label: 'D2', name: 'Rotazioni esterne al cavo', range: '12-15' }),
+      SS('a5', 'Iperestensioni + Suitcase carry', 2, 60, 'Lombari e stabilizzatori del tronco. Iperestensioni alla panca a 45°: disco stretto al petto, sali fino ad avere il corpo in linea (non inarcare oltre), 1 secondo fermo in alto. Suitcase carry: un manubrio pesante in una mano sola, cammina dritto senza piegarti verso il peso; nelle ripetizioni scrivi i metri, 20-30 per lato.',
+        { id: 'hyperext', label: 'E1', name: 'Iperestensioni 45° con disco', range: '10-12' },
+        { id: 'suitcase', label: 'E2', name: 'Suitcase carry (kg · metri per lato)', range: '20-30' }),
       CARDIO() ] },
     B: { name: 'Giorno B', sub: 'Parte alta, volume', dow: 4, plan: [
       MOB(),
@@ -385,12 +390,14 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
       SS('b3', 'Croci ai cavi + Alzate laterali', 3, 60, 'Croci con gomiti morbidi, apri bene. Alzate senza slancio, ultima serie fino al cedimento.',
         { id: 'fly', label: 'C1', name: 'Croci ai cavi', range: '12-15' },
         { id: 'lat-raise', label: 'C2', name: 'Alzate laterali ai cavi', range: '12-15', yt: 'ZZYpkGiPcgk' }),
-      SS('b4', 'Curl EZ + French press', 3, 60, 'Gomiti fermi. French press con i manubri ai lati della testa, scendi bene.',
+      SS('b4', 'Curl EZ + French press + Reverse curl', 3, 60, 'Gomiti fermi. French press con i manubri ai lati della testa, scendi bene. Reverse curl per gli avambracci: stesso bilanciere EZ ma presa dall’alto (palmi verso il basso), polsi dritti, sali e scendi lento.',
         { id: 'ezcurl', label: 'D1', name: 'Curl bilanciere EZ', range: '8-12' },
-        { id: 'french', label: 'D2', name: 'French press manubri', range: '10-12' }),
-      SS('b5', 'Pallof press + Crunch al cavo', 2, 45, 'Core. Pallof: cavo all’altezza del petto, spingi le braccia avanti e non farti girare; ripetizioni per lato. Crunch al cavo: arrotola il busto, fermo di 1 secondo.',
+        { id: 'french', label: 'D2', name: 'French press manubri', range: '10-12' },
+        { id: 'revcurl', label: 'D3', name: 'Reverse curl EZ (avambracci)', range: '12-15' }),
+      SS('b5', 'Pallof press + Crunch al cavo + Iperestensioni', 2, 45, 'Core e lombari. Pallof: cavo all’altezza del petto, spingi le braccia avanti e non farti girare; ripetizioni per lato. Crunch al cavo: arrotola il busto, fermo di 1 secondo. Iperestensioni: carico più leggero di martedì, venerdì c’è lo stacco.',
         { id: 'pallof', label: 'E1', name: 'Pallof press al cavo', range: '10-12' },
-        { id: 'crunch', label: 'E2', name: 'Crunch al cavo alto', range: '10-12', yt: 'Nbgzz8k_m8A' }),
+        { id: 'crunch', label: 'E2', name: 'Crunch al cavo alto', range: '10-12', yt: 'Nbgzz8k_m8A' },
+        { id: 'hyperext', label: 'E3', name: 'Iperestensioni 45° con disco', range: '10-12' }),
       CARDIO() ] },
     C: { name: 'Giorno C', sub: 'Panca tecnica, gambe e presa', dow: 5, plan: [
       MOB(),
@@ -533,6 +540,9 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
     pallof: { p: ['obliques', 'abs'], s: [] },
     deadbug: { p: ['abs'], s: ['obliques'] },
     farmer: { p: ['forearm', 'trapezius'], s: ['abs', 'obliques', 'gluteal'] },
+    hyperext: { p: ['lower-back', 'gluteal'], s: ['hamstring'] },
+    suitcase: { p: ['obliques', 'forearm'], s: ['abs', 'trapezius', 'lower-back'] },
+    revcurl: { p: ['forearm'], s: ['biceps'] },
     fly: { p: ['chest'], s: ['front-deltoids'] },
     split: { p: ['quadriceps', 'gluteal'], s: ['hamstring', 'adductor'] },
     'legcurl-lying': { p: ['hamstring'], s: ['calves'] },
