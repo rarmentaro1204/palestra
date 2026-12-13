@@ -106,7 +106,15 @@ def tag(r, who):
         for c, rx in CARB:
             if re.search(rx, low) and g >= 30 and (carb is None or g > carb[1]):
                 carb = (c, g, i)
-    out = {'pr': sorted(p for p, v in pr.items() if v >= 5), 'c': carb[0] if carb else None}
+    # base proteica = quella che pesa davvero (>= 35% delle proteine) o che è nel nome della ricetta;
+    # il formaggio conta solo se non c'è nient'altro (uova e mozzarella sono un piatto di uova)
+    tot = sum(pr.values()) or 1
+    nm = r['n'].lower()
+    main = {p for p, v in pr.items() if v >= 5 and v / tot >= 0.35}
+    main |= {p for p, rx in PROT if p in pr and re.search(rx, nm)}
+    if main - {'formaggio'}:
+        main.discard('formaggio')
+    out = {'pr': sorted(main), 'c': carb[0] if carb else None}
     if carb:
         out['cg'], out['ci'] = carb[1], carb[2]
     if not out['pr']:

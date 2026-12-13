@@ -258,6 +258,9 @@ h1, h2, h3 { margin: 0; }
 .lpsum { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; } .lpsum button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
 .chipbtn:disabled { opacity: .45; }
 .lpmore { margin-top: 14px; } .lpmore summary { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; padding: 4px 0; }
+.tmw { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+.tmw p { margin: 0; font-size: 15px; } .tmws { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 10px; font-size: 14px; color: var(--muted); } .tmws b { color: var(--ink); }
+.lpskip { margin-top: 14px; width: 100%; justify-content: center; font-weight: 600; color: var(--muted); } .lpskip.hi { color: var(--bg); }
 .lpx { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; color: var(--muted); } .lpx li { padding: 4px 0; } .lpx small { display: block; font-size: 12px; }
 
 /* ===== restyling 2026-11: più aria, meno blocchi ===== */
@@ -936,10 +939,17 @@ var FOODS = /*FOODS*/;
     return (a ? a[1] + ' ' + a[2] : '?') + ' · ' + (b ? b[1] + ' ' + b[2] : '?');
   }
   /* apertura: si parte da Berto; le scelte già fatte per quel giorno precompilano i passi */
+  /* il pranzo si sceglie il giorno prima: scheda "Pranzo di domani" su Oggi (la domenica porta al lunedì della settimana dopo) */
+  function tomorrowPos() { return TODAYI === 6 ? { wk: 1, i: 0 } : { wk: 0, i: TODAYI + 1 }; }
+  function tomorrowHTML() {
+    var t = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() + 1), dk = iso(t), pos = tomorrowPos(), R = pickOf('R', dk), F = pickOf('F', dk);
+    var st = R || F ? ['R', 'F'].map(function (w) { var p = pickOf(w, dk); return '<span><b>' + WHO[w] + '</b> ' + (p ? p.e + ' ' + esc(p.n) : '—') + '</span>'; }).join('') : '<span>Non avete ancora scelto: carbo e proteine, poi la ricetta.</span>';
+    return '<div class="tmw"><p><b>🍽️ Pranzo di domani</b> · ' + D.WEEK[pos.i].day.toLowerCase() + ' ' + t.getDate() + '</p><div class="tmws">' + st + '</div>' +
+      '<button type="button" class="chipbtn hi" data-lptomorrow>' + (R || F ? 'Cambia' : 'Scegli il pranzo di domani') + '</button></div>';
+  }
   function lunchOpen() {
     var dk = iso(dateOf(sel)); LP = { step: 1, done: {} };
     ['R', 'F'].forEach(function (w) { var pk = pickOf(w, dk); LP[w] = pk ? { carb: pk.carb, prot: pk.prot } : {}; });
-    if (tripOn(dk, 'pra') && !pickOf('R', dk)) LP.R = { skip: true };
     openSheet(lunchHTML());
   }
   function lunchHTML() {
@@ -961,7 +971,8 @@ var FOODS = /*FOODS*/;
       h += '<p class="lh">Base proteica</p><div class="lpchips">' + PROTS.filter(function (p) { return C.cnt[p[0]] || c.prot === p[0]; }).map(function (p) { var on = c.prot === p[0];
         var n = C.cnt[p[0]] || { A: 0, B: 0 }; return '<button type="button" class="chipbtn' + (on ? ' hi' : '') + '" data-lpp="' + p[0] + '" aria-pressed="' + on + '">' + p[1] + ' ' + p[2] + ' <small>' + (n.A ? n.A : 'a parte') + '</small></button>'; }).join('') + '</div>';
     }
-    h += '<button type="button" class="lnk" data-lpskip>' + (c.skip ? '✓ ' : '') + (w === 'R' ? 'Berto' : 'Pesca') + ' oggi non pranza a casa</button>';
+    if (w === 'R' && tripOn(dk, 'pra') && !c.skip) h += '<p class="hint" style="margin-top:12px">Questo giorno sei segnato fuori a pranzo: se scegli una ricetta, il pranzo torna a casa.</p>';
+    h += '<button type="button" class="chipbtn lpskip' + (c.skip ? ' hi' : '') + '" data-lpskip aria-pressed="' + !!c.skip + '">' + (c.skip ? '✓ Salto ' + WHO[w] + ': non pranza a casa' : '⏭️ Salta ' + WHO[w] + ' (non pranza a casa)') + '</button>';
     h += '<div class="lrow2">' + (w === 'F' ? '<button type="button" class="chipbtn" data-lpstep="1">‹ Berto</button>' : '') +
       '<button type="button" class="chipbtn hi" data-lpstep="' + (w === 'R' ? 2 : 3) + '"' + (lpReady(w) ? '' : ' disabled') + '>' + (w === 'R' ? 'Avanti: Pesca ›' : 'Vedi le ricette ›') + '</button></div>';
     return h;
@@ -1021,6 +1032,7 @@ var FOODS = /*FOODS*/;
       S.pranzi[w][dk] = { id: r.id, kind: k, carb: c.carb, prot: c.prot, n: n, e: r.e, k: P.k, p: P.p, c: P.c, f: P.fat, items: P.items, at: iso(NOW) };
       if (S.log[dk] && S.log[dk][w]) delete S.log[dk][w].pra;
       if (past) { S.eaten[dk] = S.eaten[dk] || {}; S.eaten[dk][w] = S.eaten[dk][w] || {}; S.eaten[dk][w].pra = true; }
+      if (w === 'R' && tripOn(dk, 'pra')) { delete S.trip[dk].pra; if (!Object.keys(S.trip[dk]).length) delete S.trip[dk]; }
       S.who = w; markReal(sel); LP.done[w] = n; kk = P.k;
     });
     S.who = cur; save(); delete LP.sel; render();
@@ -1245,6 +1257,7 @@ var FOODS = /*FOODS*/;
     if (i === 5) ctx.push('<span>🎉 Stasera cena libera per tutti e due</span>');
     if (i === 6) ctx.push('<span>' + (who === 'R' ? '🥐 Brioche a colazione e pranzo libero' : '🍝 Pranzo libero') + '</span>');
     if (ctx.length) h += '<div class="ctx">' + ctx.join('') + '</div>';
+    if (isToday(i)) h += tomorrowHTML();
     h += gymHTML(i) + tripHTML(i);
     h += '<div class="sect"><h2>' + (isToday(i) ? 'Pasti' : 'Pasti di ' + w.day.toLowerCase() + ' ' + dateOf(i).getDate()) + '</h2><span>tocca per i dettagli</span></div><div class="meals">';
     ms.forEach(function (m) {
@@ -1717,6 +1730,7 @@ var FOODS = /*FOODS*/;
     if (ds.rf) { rf = ds.rf; return renderRicette(); }
     if (t.id === 'rwe') { rwe = !rwe; return renderRicette(); }
     if (ds.lunch !== undefined) return lunchOpen();
+    if (ds.lptomorrow !== undefined) { var tp = tomorrowPos(); WK = tp.wk; sel = tp.i; openKeys = {}; render(); return lunchOpen(); }
     if (ds.lpstep) { var st = +ds.lpstep; if (st === 3 && !(lpReady('R') && lpReady('F'))) return; LP.step = st; delete LP.sel; return openSheet(lunchHTML()); }
     if (ds.lpc) { var lw = LP.step === 1 ? 'R' : 'F'; LP[lw] = { carb: ds.lpc, prot: LP[lw].prot }; return openSheet(lunchHTML()); }
     if (ds.lpp) { LP[LP.step === 1 ? 'R' : 'F'].prot = ds.lpp; return openSheet(lunchHTML()); }
