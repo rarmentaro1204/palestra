@@ -246,6 +246,10 @@ h1, h2, h3 { margin: 0; }
 .rli .re { font-size: 26px; }
 .rli small { display: block; color: var(--muted); font-size: 12px; }
 .rli.pick { border-color: var(--accent); }
+.lpchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.lpchips small { opacity: .6; font-weight: 600; }
+.lpst { margin-top: 10px; } .lpst summary { font-weight: 700; cursor: pointer; padding: 6px 0; }
+.lpx { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; color: var(--muted); } .lpx li { padding: 4px 0; } .lpx small { display: block; font-size: 12px; }
 
 /* ===== restyling 2026-11: più aria, meno blocchi ===== */
 .embed .nav { display: none; }
@@ -508,7 +512,7 @@ var FOODS = /*FOODS*/;
   function fruit(who, i) { return (who === 'R' ? D.FR : D.FF)[i]; }
   function cloneM(m) { return JSON.parse(JSON.stringify(m)); }
   function addEx(m, ex) { if (!ex) return m; m.extra = (m.extra || []).concat(ex.items); m.kcal += ex.kcal; m.p += ex.p; m.f += ex.f; m.c += ex.c; return m; }
-  function meals(who, i) {
+  function meals(who, i, raw) {
     var w = D.WEEK[i], out = [];
     if (who === 'R') {
       var col = cloneM(D.COL_R[w.colR]); col.key = 'col'; col.kind = 'col'; col.slot = /base|active/.test(w.colR) ? 'colR' : null; out.push(col);
@@ -534,6 +538,7 @@ var FOODS = /*FOODS*/;
       if (who === 'F' && QUICKK.indexOf(m.key) >= 0 && quickOn(dk, m.key)) return m.key === 'pra' || m.key === 'cen' ? quickMeal(m, i) : quickSnack(m);
       return m;
     });
+    if (!raw) out = out.map(function (m) { var pk = m.key === 'pra' && pickOf(who, dk); return pk ? pickMeal(m, pk) : m; });
     return out;
   }
   /* ---------- trasferte di Berto e pasti veloci di Pesca ----------
@@ -848,6 +853,105 @@ var FOODS = /*FOODS*/;
     var n = dayNum(dateOf(i)), k = Math.floor((n + 3) / 7) * 3 + i + meal.key.length;
     return L[((k % L.length) + L.length) % L.length];
   }
+  /* ---------- pranzo scelto: carbo che c'è + base proteica -> ricette dell'archivio ----------
+     S.pranzi[chi][data] = { id, kind, carb, prot, n, e, k, p, c, f, items }: sostituisce il pranzo del piano,
+     segna il pasto come mangiato (se è oggi o passato) ed esclude la ricetta per 14 giorni prima e dopo. */
+  var LUNCH_DAYS = 14;
+  var CARBS = [['pasta', '🍝', 'Pasta'], ['riso', '🍚', 'Riso'], ['pane', '🍞', 'Pane'], ['cereali', '🌾', 'Farro, orzo, cous cous'], ['patate', '🥔', 'Patate'], ['no', '🚫', 'Niente carbo']];
+  var PROTS = [['pollo', '🍗', 'Pollo o tacchino'], ['manzo', '🥩', 'Manzo'], ['uova', '🥚', 'Uova'], ['legumi', '🫘', 'Legumi'], ['tofu', '🌱', 'Tofu, tempeh, soia'], ['formaggio', '🧀', 'Formaggi'], ['pesce', '🐟', 'Pesce']];
+  /* porzione del carbo "a parte" quando la ricetta non ne ha: grammi crudi e valori per 100 g */
+  var CARBP = { pasta: { n: 'Pasta integrale (a parte)', g: { R: 70, F: 60 }, v: [350, 12.5, 66, 2.5] }, riso: { n: 'Riso (a parte)', g: { R: 70, F: 60 }, v: [350, 7.5, 78, 1] },
+    pane: { n: 'Pane integrale', g: { R: 80, F: 60 }, v: [245, 9, 44, 3] }, cereali: { n: 'Farro, orzo o cous cous (a parte)', g: { R: 70, F: 60 }, v: [340, 12, 68, 2.5] },
+    patate: { n: 'Patate al forno o lesse', g: { R: 250, F: 200 }, v: [85, 2, 18, 0.1] } };
+  var LP = {};
+  function pickOf(who, dk) { return ((S.pranzi || {})[who] || {})[dk] || null; }
+  function pickMeal(m, pk) {
+    return { key: 'pra', kind: 'pra', time: m.time, label: 'Pranzo — ' + pk.n, kcal: pk.k, p: pk.p, c: pk.c, f: pk.f, slot: m.slot, picked: true,
+      cbId: RBY[pk.id] ? pk.id : null, items: pk.items.map(function (x) { return x.slice(); }), hint: 'Scelto da te: dosi adattate al tuo pranzo. Non torna tra le proposte per ' + LUNCH_DAYS + ' giorni.' };
+  }
+  function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  /* ricette scelte entro 14 giorni (prima o dopo) da questo giorno -> data in cui sono state scelte */
+  function recentPicks(who, dk) {
+    var P = (S.pranzi || {})[who] || {}, u = {};
+    Object.keys(P).forEach(function (d) { if (d !== dk && Math.abs(daysBetween(d, dk)) < LUNCH_DAYS && P[d] && P[d].id) u[P[d].id] = d; });
+    return u;
+  }
+  /* kcal del pranzo del piano, ma dentro un pranzo normale (il pranzo libero della domenica assorbe tutto il margine del giorno) */
+  function lunchTarget(who, i) {
+    var m = meals(who, i, true).filter(function (x) { return x.key === 'pra'; })[0], k = m ? m.kcal : 0;
+    return who === 'R' ? Math.max(450, Math.min(700, k || 550)) : Math.max(360, Math.min(520, k || 430));
+  }
+  function lunchCands(who, dk) {
+    var used = recentPicks(who, dk), out = { A: [], B: [], X: [] }, cnt = {};
+    RIC.forEach(function (r) {
+      var t = (r.t || {})[who]; if (!t || !LP.carb) return;
+      var kind = LP.carb === 'no' ? (t.c ? null : 'A') : t.c === LP.carb ? 'A' : (t.c ? null : 'B');
+      if (!kind) return;
+      t.pr.forEach(function (p) { if (!used[r.id]) cnt[p] = (cnt[p] || 0) + 1; });
+      if (!LP.prot || t.pr.indexOf(LP.prot) < 0) return;
+      if (used[r.id]) out.X.push({ r: r, d: used[r.id] }); else out[kind].push(r);
+    });
+    var srt = function (a, b) { return a.min - b.min || (a.n < b.n ? -1 : 1); };
+    out.A.sort(srt); out.B.sort(srt); out.cnt = cnt;
+    return out;
+  }
+  function scaleQ(q, f) {
+    var m = String(q).match(/^(\d+(?:[.,]\d+)?)\s?(g|ml)$/), r5 = function (g) { return g >= 20 ? Math.round(g / 5) * 5 : Math.max(1, Math.round(g)); };
+    if (m) return r5(parseFloat(m[1].replace(',', '.')) * f) + ' ' + m[2];
+    m = String(q).match(/^(\d+)\s*\((\d+)\s?g\)$/);
+    if (m) { var g = r5(+m[2] * f); return Math.max(1, Math.round(g / 50)) + ' (' + g + ' g)'; }
+    return q;
+  }
+  function lunchPortion(r, who, kind, T) {
+    var t = r.t[who], b = t.m.slice(), items = [];
+    r.ing.forEach(function (x) { var q = qty(x[1], who); if (q !== null) items.push([x[0].replace(/\s*★/, ''), q]); });
+    if (kind === 'B') { var cp = CARBP[LP.carb], g = cp.g[who]; items.push([cp.n, g + ' g']); for (var j = 0; j < 4; j++) b[j] += cp.v[j] * g / 100; }
+    var f = Math.max(0.75, Math.min(1.3, T / b[0]));
+    return { f: f, k: Math.round(b[0] * f), p: Math.round(b[1] * f), c: Math.round(b[2] * f), fat: Math.round(b[3] * f), items: items.map(function (x) { return [x[0], scaleQ(x[1], f)]; }) };
+  }
+  function lunchHTML() {
+    var who = S.who, dk = iso(dateOf(sel)), T = lunchTarget(who, sel), cur = pickOf(who, dk);
+    var h = '<div class="sh"><h2 id="shTitle">Scegli il pranzo</h2><button type="button" class="x" data-close aria-label="Chiudi">' + XICON + '</button></div>' +
+      '<p style="color:var(--muted);font-size:14px;margin:6px 0 0">' + (isToday(sel) ? 'Oggi' : D.WEEK[sel].day + ' ' + dateOf(sel).getDate()) + ' · per ' + (who === 'R' ? 'Berto' : 'Pesca') + ' · circa ' + Math.round(T / 10) * 10 + ' kcal' +
+      (cur ? ' · ora: <b>' + esc(cur.n) + '</b>' : '') + '</p>';
+    if (LP.id) {
+      var r = RBY[LP.id], P = lunchPortion(r, who, LP.kind, T);
+      return h + '<div class="lpick"><h3>' + r.e + ' ' + esc(r.n) + (LP.kind === 'B' ? ' <small style="font-weight:600;color:var(--muted)">+ ' + esc(CARBP[LP.carb].n.replace(/ \(a parte\)/, '').toLowerCase()) + '</small>' : '') + '</h3>' +
+        '<p class="lpk"><b>' + P.k + '</b> kcal · proteine ' + P.p + ' g · carboidrati ' + P.c + ' g · grassi ' + P.fat + ' g</p>' +
+        '<h4>Ingredienti, dosi tue</h4><ul class="ing">' + P.items.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
+        '<details class="lpst"><summary>Preparazione · ⏱ ' + r.min + ' min</summary><ol class="steps">' + r.steps.map(function (s) { return '<li><span>' + esc(s) + '</span></li>'; }).join('') +
+        (LP.kind === 'B' ? '<li><span>' + esc(CARBP[LP.carb].n.replace(/ \(a parte\)/, '')) + ' a parte, con le dosi qui sopra.</span></li>' : '') + '</ol></details>' +
+        '<div class="lrow2"><button type="button" class="chipbtn" data-lpback>Indietro</button><button type="button" class="chipbtn hi" data-lpok>' + (dk <= iso(NOW) ? '✓ Segna mangiato' : '✓ Metti nel piano') + '</button></div></div>';
+    }
+    h += '<p class="lh">1 · Che carboidrato hai?</p><div class="lpchips">' + CARBS.map(function (c) { return '<button type="button" class="chipbtn' + (LP.carb === c[0] ? ' hi' : '') + '" data-lpc="' + c[0] + '" aria-pressed="' + (LP.carb === c[0]) + '">' + c[1] + ' ' + c[2] + '</button>'; }).join('') + '</div>';
+    if (!LP.carb) return h;
+    var C = lunchCands(who, dk);
+    h += '<p class="lh">2 · Base proteica</p><div class="lpchips">' + PROTS.filter(function (p) { return C.cnt[p[0]] || LP.prot === p[0]; }).map(function (p) {
+      return '<button type="button" class="chipbtn' + (LP.prot === p[0] ? ' hi' : '') + '" data-lpp="' + p[0] + '" aria-pressed="' + (LP.prot === p[0]) + '">' + p[1] + ' ' + p[2] + ' <small>' + (C.cnt[p[0]] || 0) + '</small></button>'; }).join('') + '</div>';
+    if (!LP.prot) return h;
+    var row = function (r, kind) { var P = lunchPortion(r, who, kind, T); return '<button type="button" class="rli" data-lpr="' + r.id + '" data-lpk="' + kind + '"><span class="re">' + r.e + '</span><span><b>' + esc(r.n) + '</b><small>' + P.k + ' kcal · P ' + P.p + ' g · ⏱ ' + r.min + ' min' + (r.cb ? ' · Cucina Botanica' : '') + '</small></span><span aria-hidden="true">›</span></button>'; };
+    h += '<p class="lh">3 · Ricette (' + (C.A.length + C.B.length) + ')</p><div class="rlist">' + C.A.map(function (r) { return row(r, 'A'); }).join('') + '</div>';
+    if (C.B.length) h += '<p class="lh">Con ' + esc(CARBP[LP.carb].n.replace(/ \(a parte\)/, '').toLowerCase()) + ' a parte</p><div class="rlist">' + C.B.map(function (r) { return row(r, 'B'); }).join('') + '</div>';
+    if (!C.A.length && !C.B.length) h += '<p class="lempty">Nessuna ricetta libera con questa combinazione: prova un’altra base o “Niente carbo”.</p>';
+    if (C.X.length) h += '<p class="lh">Mangiate da poco, tornano tra un po’</p><ul class="lpx">' + C.X.map(function (x) { var back = new Date(Date.parse(x.d) + LUNCH_DAYS * 864e5); return '<li>' + x.r.e + ' ' + esc(x.r.n) + ' <small>scelta il ' + +x.d.slice(8) + '/' + +x.d.slice(5, 7) + ', torna dal ' + back.getDate() + '/' + (back.getMonth() + 1) + '</small></li>'; }).join('') + '</ul>';
+    return h;
+  }
+  function lunchChoose() {
+    var who = S.who, dk = iso(dateOf(sel)), T = lunchTarget(who, sel), r = RBY[LP.id], P = lunchPortion(r, who, LP.kind, T);
+    var cn = LP.kind === 'B' ? ' + ' + CARBP[LP.carb].n.replace(/ \(a parte\)/, '').toLowerCase().replace(/^(pasta|riso) .*$/, '$1') : '';
+    S.pranzi = S.pranzi || {}; S.pranzi[who] = S.pranzi[who] || {};
+    S.pranzi[who][dk] = { id: r.id, kind: LP.kind, carb: LP.carb, prot: LP.prot, n: r.n + cn, e: r.e, k: P.k, p: P.p, c: P.c, f: P.fat, items: P.items, at: iso(NOW) };
+    if (S.log[dk] && S.log[dk][who]) delete S.log[dk][who].pra;
+    if (dk <= iso(NOW)) { S.eaten[dk] = S.eaten[dk] || {}; S.eaten[dk][who] = S.eaten[dk][who] || {}; S.eaten[dk][who].pra = true; }
+    markReal(sel); save(); LP = {}; closeSheet(); render();
+    toast((dk <= iso(NOW) ? 'Pranzo segnato: ' : 'Nel piano: ') + P.k + ' kcal · niente “' + r.n + '” per ' + LUNCH_DAYS + ' giorni');
+  }
+  function lunchUndo() {
+    var who = S.who, dk = iso(dateOf(sel)), P = (S.pranzi || {})[who]; if (!P || !P[dk]) return;
+    delete P[dk]; var e = (S.eaten[dk] || {})[who]; if (e) delete e.pra;
+    markReal(sel); save(); renderOggi(); toast('Torni al pranzo del piano');
+  }
+
   /* ---------- render ---------- */
   var $ = function (s) { return document.querySelector(s); };
   function renderWeek() {
@@ -1076,7 +1180,8 @@ var FOODS = /*FOODS*/;
         (m.plus || []).concat(m.extra || []).map(function (it) { return '<li><span>' + esc(it[0].replace(/^\+\s*/, '')) + '</span><span>' + esc(it[1]) + '</span></li>'; }).join('') + '</ul>' +
         (oth ? '<p class="hint" style="margin-top:8px">' + oth + '</p>' : '') +
         (logged ? '<div class="logged"><small>Hai registrato</small>' + L.map(function (e) { return '<div><span>' + esc(e.n) + (e.q ? ' · ' + esc(e.q) : '') + '</span><b>' + Math.round(e.k) + '</b></div>'; }).join('') + '</div>' : '') +
-        '<div class="mact"><button type="button" class="act pri" data-log="' + m.key + '">✎ ' + (logged ? 'Modifica' : 'Ho mangiato altro') + '</button>' +
+        '<div class="mact">' + (m.key === 'pra' ? '<button type="button" class="act pri" data-lunch>🍽️ ' + (m.picked ? 'Cambia scelta' : 'Scegli cosa mangio') + '</button>' + (m.picked ? '<button type="button" class="act" data-lpundo>↩︎ Pranzo del piano</button>' : '') : '') +
+        '<button type="button" class="act' + (m.key === 'pra' ? '' : ' pri') + '" data-log="' + m.key + '">✎ ' + (logged ? 'Modifica' : 'Ho mangiato altro') + '</button>' +
         (pick ? '<button type="button" class="act" data-rec="' + pick.id + '">' + pick.e + ' Ricetta</button>' : '') +
         (m.varKey ? '<button type="button" class="act" data-alt="' + m.varKey + '">🔄 Cambia</button>' : '') +
         (who === 'F' && QUICKK.indexOf(m.key) >= 0 ? (m.quick ? ((m.key === 'pra' || m.key === 'cen') ? '<button type="button" class="act" data-qalt="' + m.key + '">🔄 Altro veloce</button>' : '') + '<button type="button" class="act" data-quick="' + m.key + '">↩︎ Piano normale</button>' : '<button type="button" class="act" data-quick="' + m.key + '">⚡ Versione veloce</button>') : '') +
@@ -1528,6 +1633,13 @@ var FOODS = /*FOODS*/;
     if (t.id === 'shopReset') { if (confirm('Svuotare le spunte della spesa?')) { S.shop = {}; save(); renderSpesa(); } return; }
     if (ds.rf) { rf = ds.rf; return renderRicette(); }
     if (t.id === 'rwe') { rwe = !rwe; return renderRicette(); }
+    if (ds.lunch !== undefined) { var cp0 = pickOf(S.who, iso(dateOf(sel))); LP = cp0 ? { carb: cp0.carb, prot: cp0.prot } : {}; return openSheet(lunchHTML()); }
+    if (ds.lpc) { LP = { carb: ds.lpc, prot: LP.prot }; return openSheet(lunchHTML()); }
+    if (ds.lpp) { LP.prot = ds.lpp; delete LP.id; return openSheet(lunchHTML()); }
+    if (ds.lpr) { LP.id = ds.lpr; LP.kind = ds.lpk; return openSheet(lunchHTML()); }
+    if (ds.lpback !== undefined) { delete LP.id; return openSheet(lunchHTML()); }
+    if (ds.lpok !== undefined) return lunchChoose();
+    if (ds.lpundo !== undefined) return lunchUndo();
     if (ds.rec) return openSheet(recipeHTML(ds.rec));
     if (ds.ideas) return openSheet(ideasHTML(ds.ideas));
     if (t.id === 'calStart') { S.calStart = iso(monday()); save(); return renderCal(); }

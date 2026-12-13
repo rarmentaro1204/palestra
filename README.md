@@ -23,6 +23,10 @@ Le foto degli esercizi nuovi (chest press, panca inclinata manubri, rotazioni es
 
 `diet/src/ricette.py` genera `ric.json` (109 ricette). Le idee vengono da GialloZafferano, dai blog di GialloZafferano e da Fatto in casa da Benedetta: non copiamo testi né foto, le dosi sono quelle del piano e i passaggi sono riscritti in versione leggera; ogni ricetta ha il link all'originale (`src`).
 
+### Scegli il pranzo
+
+Sulla scheda del pranzo, “Scegli cosa mangio”: scegli il carboidrato che hai in casa (o “Niente carbo”) e la base proteica, e l'app propone le ricette dell'archivio adatte. `diet/src/ric_tags.py` (usato da `build.py`) etichetta ogni ricetta di pranzo/cena con base proteica, carboidrato principale e kcal/macro per persona. Le ricette senza carbo si possono abbinare al carbo scelto “a parte”. La ricetta scelta sostituisce il pranzo del piano con le dosi adattate alle kcal del giorno (`S.pranzi[chi][data]`), segna il pranzo come mangiato e non viene riproposta per 14 giorni.
+
 ## Alimenti
 
 - `diet/src/foods.py`: alimenti di base (valori medi CREA/USDA).
