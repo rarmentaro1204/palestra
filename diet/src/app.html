@@ -257,6 +257,7 @@ h1, h2, h3 { margin: 0; }
 .lpsame { margin-top: 10px; width: 100%; justify-content: center; }
 .lpsum { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; } .lpsum button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
 .chipbtn:disabled { opacity: .45; }
+.lpmore { margin-top: 14px; } .lpmore summary { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; padding: 4px 0; }
 .lpx { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; color: var(--muted); } .lpx li { padding: 4px 0; } .lpx small { display: block; font-size: 12px; }
 
 /* ===== restyling 2026-11: più aria, meno blocchi ===== */
@@ -895,7 +896,7 @@ var FOODS = /*FOODS*/;
     RIC.forEach(function (r) {
       var t = (r.t || {})[who]; if (!t || !ch.carb) return;
       var kind = kindFor(t, ch.carb); if (!kind) return;
-      t.pr.forEach(function (p) { if (!used[r.id]) cnt[p] = (cnt[p] || 0) + 1; });
+      t.pr.forEach(function (p) { if (!used[r.id]) { var o = cnt[p] = cnt[p] || { A: 0, B: 0 }; o[kind]++; } });
       if (!ch.prot || t.pr.indexOf(ch.prot) < 0) return;
       if (used[r.id]) out.X.push({ r: r, d: used[r.id] }); else out[kind].push(r);
     });
@@ -922,7 +923,7 @@ var FOODS = /*FOODS*/;
   }
   function lunchPortion(r, who, kind, T, carb) {
     var t = r.t[who], b = t.m.slice(), items = [];
-    r.ing.forEach(function (x) { var q = qty(x[1], who); if (q !== null) items.push([x[0].replace(/\s*★/, ''), q]); });
+    r.ing.forEach(function (x) { var q = qty(x[1], t.via || who); if (q !== null) items.push([x[0].replace(/\s*★/, ''), q]); });
     if (kind === 'B') { var cp = CARBP[carb], g = cp.g[who]; items.push([cp.n, g + ' g']); for (var j = 0; j < 4; j++) b[j] += cp.v[j] * g / 100; }
     var f = Math.max(0.75, Math.min(1.3, T / b[0]));
     return { f: f, k: Math.round(b[0] * f), p: Math.round(b[1] * f), c: Math.round(b[2] * f), fat: Math.round(b[3] * f), items: items.map(function (x) { return [x[0], scaleQ(x[1], f)]; }) };
@@ -958,7 +959,7 @@ var FOODS = /*FOODS*/;
     if (c.carb && !c.skip) {
       var C = lunchCands(w, dk, { carb: c.carb });
       h += '<p class="lh">Base proteica</p><div class="lpchips">' + PROTS.filter(function (p) { return C.cnt[p[0]] || c.prot === p[0]; }).map(function (p) { var on = c.prot === p[0];
-        return '<button type="button" class="chipbtn' + (on ? ' hi' : '') + '" data-lpp="' + p[0] + '" aria-pressed="' + on + '">' + p[1] + ' ' + p[2] + ' <small>' + (C.cnt[p[0]] || 0) + '</small></button>'; }).join('') + '</div>';
+        var n = C.cnt[p[0]] || { A: 0, B: 0 }; return '<button type="button" class="chipbtn' + (on ? ' hi' : '') + '" data-lpp="' + p[0] + '" aria-pressed="' + on + '">' + p[1] + ' ' + p[2] + ' <small>' + (n.A ? n.A : 'a parte') + '</small></button>'; }).join('') + '</div>';
     }
     h += '<button type="button" class="lnk" data-lpskip>' + (c.skip ? '✓ ' : '') + (w === 'R' ? 'Berto' : 'Pesca') + ' oggi non pranza a casa</button>';
     h += '<div class="lrow2">' + (w === 'F' ? '<button type="button" class="chipbtn" data-lpstep="1">‹ Berto</button>' : '') +
@@ -977,14 +978,23 @@ var FOODS = /*FOODS*/;
       var extra = w === 'RF' ? ['R', 'F'].filter(function (x) { return k[x] === 'B'; }).map(function (x) { return WHO[x] + ' + ' + carbName(LP[x].carb); }).join(', ') : (k === 'B' ? '+ ' + carbName(LP[w].carb) + ' a parte' : '');
       return '<button type="button" class="rli" data-lpr="' + r.id + '" data-lpw="' + w + '" data-lpk="' + ks + '"><span class="re">' + r.e + '</span><span><b>' + esc(r.n) + '</b><small>' + sub + ' · ⏱ ' + r.min + ' min' + (extra ? '<br>' + esc(extra) : '') + '</small></span><span aria-hidden="true">›</span></button>';
     };
-    if (pend.length === 2) {
-      var B = lunchBoth(dk);
-      h += '<p class="lh">👫 Stessa ricetta per tutti e due (' + B.length + ')</p>' + (B.length ? '<div class="rlist">' + B.map(function (x) { return row(x.r, 'RF', x.k); }).join('') + '</div>' : '<p class="lempty">Nessuna ricetta in comune con queste scelte: scegliete separati qui sotto.</p>');
-    }
+    var sec = function (title, L, empty, fold) {
+      if (!L.length) return empty ? '<p class="lh">' + title + '</p><p class="lempty">' + empty + '</p>' : '';
+      var body = '<div class="rlist">' + L.join('') + '</div>';
+      return fold ? '<details class="lpmore"><summary>' + title + ' (' + L.length + ')</summary>' + body + '</details>' : '<p class="lh">' + title + ' (' + L.length + ')</p>' + body;
+    };
+    var both = pend.length === 2 ? lunchBoth(dk) : [], bA = both.filter(function (x) { return x.k.R === 'A' && x.k.F === 'A'; }), bB = both.filter(function (x) { return !(x.k.R === 'A' && x.k.F === 'A'); });
+    if (pend.length === 2) h += sec('👫 Stessa ricetta per tutti e due', bA.map(function (x) { return row(x.r, 'RF', x.k); }), bB.length ? '' : 'Nessuna ricetta in comune con queste scelte: scegliete separati qui sotto.');
     pend.forEach(function (w) {
-      var C = lunchCands(w, dk, LP[w]), L = C.A.map(function (r) { return row(r, w, 'A'); }).concat(C.B.map(function (r) { return row(r, w, 'B'); }));
-      h += '<p class="lh">' + (pend.length === 2 ? 'Solo ' : 'Per ') + WHO[w] + ' (' + L.length + ')</p>' + (L.length ? '<div class="rlist">' + L.join('') + '</div>' : '<p class="lempty">Nessuna ricetta libera: cambia carbo o base proteica.</p>');
-      if (C.X.length) h += '<ul class="lpx">' + C.X.map(function (x) { var back = new Date(Date.parse(x.d) + LUNCH_DAYS * 864e5); return '<li>' + x.r.e + ' ' + esc(x.r.n) + ' <small>mangiata il ' + +x.d.slice(8) + '/' + +x.d.slice(5, 7) + ', torna dal ' + back.getDate() + '/' + (back.getMonth() + 1) + '</small></li>'; }).join('') + '</ul>';
+      var C = lunchCands(w, dk, LP[w]);
+      var inBoth = {}; bA.forEach(function (x) { inBoth[x.r.id] = 1; });
+      h += sec((pend.length === 2 ? 'Solo ' : 'Per ') + WHO[w] + ': ' + choiceTxt(w), C.A.filter(function (r) { return !inBoth[r.id]; }).map(function (r) { return row(r, w, 'A'); }), C.B.length || bA.length ? '' : 'Nessuna ricetta libera: cambia carbo o base proteica.');
+    });
+    if (bB.length) h += sec('👫 Secondo per tutti e due + carbo a parte', bB.map(function (x) { return row(x.r, 'RF', x.k); }), '', bA.length > 0);
+    pend.forEach(function (w) {
+      var C = lunchCands(w, dk, LP[w]);
+      if (C.B.length) h += sec(WHO[w] + ': secondo + ' + carbName(LP[w].carb) + ' a parte', C.B.map(function (r) { return row(r, w, 'B'); }), '', C.A.length > 0 || bA.length > 0);
+      if (C.X.length) h += '<p class="lh">' + WHO[w] + ': mangiate da poco</p><ul class="lpx">' + C.X.map(function (x) { var back = new Date(Date.parse(x.d) + LUNCH_DAYS * 864e5); return '<li>' + x.r.e + ' ' + esc(x.r.n) + ' <small>mangiata il ' + +x.d.slice(8) + '/' + +x.d.slice(5, 7) + ', torna dal ' + back.getDate() + '/' + (back.getMonth() + 1) + '</small></li>'; }).join('') + '</ul>';
     });
     return h;
   }
@@ -993,7 +1003,7 @@ var FOODS = /*FOODS*/;
     var h = '<div class="lpick"><h3>' + r.e + ' ' + esc(r.n) + '</h3>';
     ws.forEach(function (w) {
       var k = x.k[w], P = lunchPortion(r, w, k, lunchTarget(w, sel), LP[w].carb);
-      h += '<p class="lpwho ' + (w === 'F' ? 'pf' : '') + '">' + (w === 'R' ? '🧔 Berto' : '👩 Pesca') + (k === 'B' ? ' <small>+ ' + esc(carbName(LP[w].carb)) + ' a parte</small>' : '') + '</p>' +
+      h += '<p class="lpwho ' + (w === 'F' ? 'pf' : '') + '">' + (w === 'R' ? '🧔 Berto' : '👩 Pesca') + (k === 'B' ? ' <small>+ ' + esc(carbName(LP[w].carb)) + ' a parte</small>' : '') + (r.t[w].via ? ' <small>dosi ricalcolate per ' + WHO[w] + '</small>' : '') + '</p>' +
         '<p class="lpk"><b>' + P.k + '</b> kcal · P ' + P.p + ' g · C ' + P.c + ' g · G ' + P.fat + ' g</p>' +
         '<ul class="ing">' + P.items.map(function (y) { return '<li><span>' + esc(y[0]) + '</span><span>' + esc(y[1]) + '</span></li>'; }).join('') + '</ul>';
     });

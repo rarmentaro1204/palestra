@@ -129,6 +129,14 @@ def enrich(R):
             T[who]['m'] = r['m'][who] if who in r.get('m', {}) else x[1]
             if who == 'R':
                 T[who]['pr'] = [p for p in T[who]['pr'] if p != 'pesce']  # Berto non mangia pesce
+        # la ricetta pensata per uno solo va bene anche all'altro: stesse dosi di partenza, poi l'app le adatta alle sue kcal
+        for who, other in (('R', 'F'), ('F', 'R')):
+            if who not in T and other in T:
+                x = dict(T[other], via=other)
+                if who == 'R':
+                    x['pr'] = [p for p in x['pr'] if p != 'pesce']  # Berto non mangia pesce
+                if x['pr']:
+                    T[who] = x
         if T:
             r['t'] = T
     return R
