@@ -462,6 +462,8 @@ var FOODS = /*FOODS*/;
      Le lettere A, B, C vanno in ordine sui giorni di palestra della settimana. */
   var GYM_DEF = { 1: 1, 3: 1, 4: 1 }, GYM_KEY = 'spinta-trazione-braccia-v1';
   function gymLog() { try { return (JSON.parse(localStorage.getItem(GYM_KEY) || '{}').sessions) || {}; } catch (e) { return {}; } }
+  function gymNames() { try { return (JSON.parse(localStorage.getItem(GYM_KEY) || '{}').names) || {}; } catch (e) { return {}; } }
+  function gymMulti() { try { return (JSON.parse(localStorage.getItem(GYM_KEY) || '{}').multi) || {}; } catch (e) { return {}; } }
   function gymDone(dk) { var s = gymLog()[dk]; if (!s) return false; return Object.keys(s.sets || {}).some(function (k) { return (s.sets[k] || []).some(function (x) { return x && x.done; }); }); }
   function isGymDate(dk, i) { var g = (S.gymDays || {})[dk]; if (g !== undefined) return !!g; if (gymDone(dk)) return true; return !!GYM_DEF[i]; }
   function isGym(i) { return isGymDate(iso(dateOf(i)), i); }
@@ -1441,13 +1443,13 @@ var FOODS = /*FOODS*/;
   /* ---------- statistiche palestra (dalla scheda + giorni segnati a mano) ---------- */
   function numIt(x) { var n = parseFloat(String(x || '').replace(',', '.')); return isNaN(n) ? 0 : n; }
   function gymStats() {
-    var L = gymLog(), today = iso(NOW), att = {}, ses = [];
+    var L = gymLog(), today = iso(NOW), att = {}, ses = [], ex = {}, MU = gymMulti();
     Object.keys(L).forEach(function (dk) {
       if (dk > today || !gymDone(dk)) return; var s = L[dk], sets = 0, vol = 0, best = null;
-      Object.keys(s.sets || {}).forEach(function (id) { (s.sets[id] || []).forEach(function (r) {
-        if (!r || !r.done) return; sets++; var kg = numIt(r.kg), rp = numIt(r.reps); vol += kg * rp;
+      Object.keys(s.sets || {}).forEach(function (id) { var top = 0; (s.sets[id] || []).forEach(function (r) {
+        if (!r || !r.done) return; sets++; var kg = numIt(r.kg), rp = numIt(r.reps); vol += kg * rp; if (kg > top) top = kg;
         if (/^panca/.test(id) && kg && rp) { var e = kg * (1 + rp / 30); if (!best || e > best.e) best = { e: e, kg: kg, reps: rp }; }
-      }); });
+      }); if (top) { var key = MU[id] && s.day ? id + '|' + s.day : id; (ex[key] = ex[key] || []).push({ dk: dk, kg: top }); } });
       att[dk] = 1; ses.push({ dk: dk, day: s.day || '', sets: sets, vol: vol, bench: best });
     });
     Object.keys(S.gymDays || {}).forEach(function (dk) { if (S.gymDays[dk] && dk <= today && !att[dk]) { att[dk] = 1; ses.push({ dk: dk, day: '', sets: 0, vol: 0, bench: null, manual: true }); } });
@@ -1456,7 +1458,8 @@ var FOODS = /*FOODS*/;
     var weeks = []; for (var w = 7; w >= 0; w--) { var a = new Date(mon); a.setDate(a.getDate() - w * 7); var b = new Date(a); b.setDate(b.getDate() + 6); var n = 0; Object.keys(att).forEach(function (dk) { if (dk >= iso(a) && dk <= iso(b)) n++; }); weeks.push({ a: a, n: n }); }
     var streak = 0; for (var k = weeks.length - 2; k >= 0; k--) { if (weeks[k].n >= 2) streak++; else break; } if (weeks[7].n >= 2) streak++;
     var m0 = iso(NOW).slice(0, 7), month = Object.keys(att).filter(function (dk) { return dk.slice(0, 7) === m0; }).length;
-    return { ses: ses, weeks: weeks, streak: streak, month: month, total: Object.keys(att).length };
+    Object.keys(ex).forEach(function (id) { ex[id].sort(function (a, b) { return a.dk < b.dk ? -1 : 1; }); });
+    return { ses: ses, weeks: weeks, streak: streak, month: month, total: Object.keys(att).length, ex: ex };
   }
   function gymStatsCard() {
     var G = gymStats(), it = function (n) { return String(r1(n)).replace('.', ','); };
@@ -1475,14 +1478,23 @@ var FOODS = /*FOODS*/;
         '<div class="kv"><span>Massimale stimato</span><b>' + Math.round(last.e) + ' kg' + (bs.length > 1 ? ' <small class="' + (d >= 0 ? 'up' : 'dn') + '">' + (d >= 0 ? '+' : '') + it(d) + ' dall’inizio</small>' : '') + '</b></div>' +
         (pts.length > 1 ? '<svg viewBox="0 0 320 100" class="gchart" role="img" aria-label="Andamento della panca"><polyline points="' + line + '" class="gline"/>' + pts.map(function (x, k) { return '<circle cx="' + (10 + k * step).toFixed(1) + '" cy="' + (90 - (x.bench.e - lo) / span * 75).toFixed(1) + '" r="3.5" class="gdot"/>'; }).join('') + '</svg>' : '');
     }
+    /* carichi esercizio per esercizio (carico più alto di ogni allenamento), al posto del totale di chili spostati */
+    var NM0 = gymNames(), NM = {}; Object.keys(G.ex).forEach(function (k) { var p = k.split('|'); if (NM0[p[0]]) NM[k] = NM0[p[0]] + (p[1] ? ' (' + p[1] + ')' : ''); });
+    var exs = Object.keys(G.ex).filter(function (id) { return NM[id]; }).sort(function (a, b) { var A = G.ex[a], B = G.ex[b], x = A[A.length - 1].dk, y = B[B.length - 1].dk; return x < y ? 1 : x > y ? -1 : B.length - A.length; });
+    var exl = exs.slice(0, 8).map(function (id) {
+      var P = G.ex[id], f = P[0], l = P[P.length - 1], d = l.kg - f.kg;
+      return '<div class="kv"><span>' + esc(NM[id]) + '</span><b>' + it(l.kg) + ' kg' + (P.length > 1 ? ' <small class="' + (d >= 0 ? 'up' : 'dn') + '">' + (Math.abs(d) < 0.05 ? '=' : (d > 0 ? '+' : '') + it(d) + ' kg') + '</small>' : '') + '</b></div>';
+    }).join('');
+    var exCard = exs.length ? '<h3 class="gh">Carichi per esercizio</h3><p class="gl">Carico più alto dell’ultimo allenamento e quanto è salito dalla prima volta.</p>' + exl +
+      '<button type="button" class="chipbtn hi" data-gymprog="1" style="margin-top:8px">📈 Grafico di ogni esercizio ›</button>' : '';
     var recent = G.ses.slice(-6).reverse().map(function (x) {
       var dt = new Date(x.dk + 'T12:00:00');
-      return '<div class="kv"><span>' + dt.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }) + (x.day ? ' · Giorno ' + x.day : '') + '</span><b>' + (x.manual ? 'segnato a mano' : x.sets + ' serie · ' + it(x.vol / 1000) + ' t') + '</b></div>';
+      return '<div class="kv"><span>' + dt.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }) + (x.day ? ' · Giorno ' + x.day : '') + '</span><b>' + (x.manual ? 'segnato a mano' : x.sets + ' serie') + '</b></div>';
     }).join('');
     return '<section class="card"><div class="ch"><h2>Palestra</h2><span>' + (G.total ? G.total + ' allenamenti registrati' : 'ancora nessun allenamento registrato') + '</span></div>' +
       '<div class="kcal3"><div><small>Questa settimana</small><b>' + wk + ' / ' + plan + '</b></div><div><small>Questo mese</small><b>' + G.month + '</b></div><div><small>Settimane di fila</small><b>' + G.streak + '</b></div></div>' +
       '<h3 class="gh">Allenamenti per settimana</h3>' + bars + '<p class="gl">La riga tratteggiata è l’obiettivo di 3 a settimana. Contano gli allenamenti registrati nella scheda e i giorni segnati con “Vado in palestra”.</p>' +
-      bench + (recent ? '<details class="more"' + (G.ses.length ? ' open' : '') + '><summary>Ultimi allenamenti</summary>' + recent + '</details>' : '') + '</section>';
+      bench + exCard + (recent ? '<details class="more"' + (G.ses.length ? ' open' : '') + '><summary>Ultimi allenamenti</summary>' + recent + '</details>' : '') + '</section>';
   }
   function weightCardF() {
     var P = planF(), t = P.t, W = S.wF || {}, ks = Object.keys(W).sort(), eng = S.engF || { tdee: TDEE0_F };
@@ -1684,6 +1696,7 @@ var FOODS = /*FOODS*/;
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest('button, [data-close]'); if (!t) { if (ev.target.id === 'scrim') closeSheet(); return; }
     var ds = t.dataset;
+    if (ds.gymprog) { try { if (window.parent !== window && parent.ARME && parent.ARME.gymProgress) { parent.ARME.gymProgress(); return; } } catch (e) {} try { localStorage.setItem('gym-open', 'prog'); } catch (e) {} location.href = GYM_URL; return; }
     if (ds.trip) { var td = iso(dateOf(sel)); S.trip = S.trip || {}; var tt = S.trip[td] = S.trip[td] || {}; if (tt[ds.trip]) delete tt[ds.trip]; else tt[ds.trip] = 1; if (!Object.keys(tt).length) delete S.trip[td]; save(); toast(tt[ds.trip] ? 'Mangi fuori' : 'Mangi a casa'); return render(); }
     if (ds.gymday) { var gd = iso(dateOf(sel)); S.gymDays = S.gymDays || {}; var now = isGym(sel); S.gymDays[gd] = !now; if (!!GYM_DEF[sel] === !now && !gymDone(gd)) delete S.gymDays[gd]; save(); PLAN = null; toast(!now ? 'Palestra segnata: piano adattato' : 'Giorno di riposo: piano adattato'); return render(); }
     if (ds.tripday) { var dd = iso(dateOf(sel)); S.trip = S.trip || {}; if (tripAll(dd)) { delete S.trip[dd]; toast('Trasferta tolta'); } else { S.trip[dd] = { col: 1, pra: 1, mer: 1, cen: 1 }; toast('Trasferta segnata: per Pesca pasti veloci'); } save(); return render(); }

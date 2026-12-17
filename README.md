@@ -2,7 +2,7 @@
 
 - `index.html`: cornice dell'app (barra Oggi · Palestra · Piano · Spesa · Progressi · Visite), login Firebase e sincronizzazione dei dati tra dispositivi
 - `diet/`: piano alimentare adattivo con registro pasti (sorgenti in `diet/src`, tabella alimenti in `diet/src/foods.py`; `python3 build.py` dentro `diet/`)
-- `gym/`: scheda palestra A/B/C con schema muscolare
+- `gym/`: scheda palestra A/B/C con schema muscolare e Progressi per esercizio (carico massimo e massimale stimato di ogni allenamento). **Quando si modifica la scheda non cambiare mai l'`id` di un esercizio**: lo storico dei carichi è legato all'id (per un esercizio rinominato/sostituito usare `was: ['id-vecchio']`). Gli esercizi presenti in più giorni hanno storico e carichi proposti separati per giorno.
 - `visite/`: archivio di visite e referti per Berto e Pesca, andamento dei valori, domande a Claude
 - `config.js`: configurazione web pubblica di Firebase
 - `firestore.rules`: regole Firestore (ogni utente vede solo i suoi dati: `users/{uid}/state/{diet,gym,visite}`, `users/{uid}/referti/*`, `users/{uid}/jobs/*`). **Vanno pubblicate a mano** nella console Firebase → Firestore → Regole: finché non lo fai, dieta e palestra si sincronizzano lo stesso ma le visite restano sul dispositivo e Claude non può leggere le foto.

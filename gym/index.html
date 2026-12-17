@@ -205,8 +205,8 @@ details.notes textarea:focus { border-color: var(--accent); outline: none; }
 .sin { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 .shd { display: flex; align-items: center; gap: 10px; }
 .shd h2 { margin: 0; flex: 1; font-family: var(--font-display); font-size: 28px; text-transform: uppercase; }
-.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; background: var(--surface2); padding: 4px; border-radius: 12px; }
-.tab { border: 0; background: transparent; padding: 10px; border-radius: 9px; font-weight: 700; color: var(--muted); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface2); padding: 4px; border-radius: 12px; }
+.tab { border: 0; background: transparent; padding: 10px 4px; border-radius: 9px; font-weight: 700; color: var(--muted); }
 .tab[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
 .li { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: left; width: 100%; }
 .li .n { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--muted); }
@@ -293,6 +293,32 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
 .ntext { width: 100%; min-height: 90px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 16px; resize: vertical; }
 #info .big-link { align-self: flex-start; }
 @media (max-height: 640px) { .mmini svg { height: 44px; } .val, .sb { height: 42px; } .go { height: 46px; } }
+/* progressi per esercizio (dic 2026) */
+.pnote { margin: 0; font-size: 13px; color: var(--muted); }
+.ph { margin: 8px 0 0; font-family: var(--font-display); font-size: 18px; text-transform: uppercase; color: var(--muted); }
+.pli { display: grid; grid-template-columns: 1fr 80px auto; gap: 10px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.pli .pn { min-width: 0; } .pli .pn b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pli .pn small { color: var(--muted); font-size: 12px; }
+.pli .pr { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; min-width: 64px; } .pli .pr b { font-size: 16px; }
+.spark { width: 80px; height: 28px; } .spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .spark circle { fill: var(--accent); }
+small.dup { color: var(--ok); font-weight: 700; font-size: 12px; } small.ddn { color: #C0392B; font-weight: 700; font-size: 12px; } small.dz { color: var(--muted); font-size: 12px; font-weight: 600; }
+.pback { align-self: flex-start; border: 0; background: none; color: var(--accent); font-weight: 700; padding: 4px 0; font-size: 15px; }
+.ptit { margin: 0; font-family: var(--font-display); font-size: 26px; text-transform: uppercase; }
+.pstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pstats div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0; }
+.pstats small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pstats b { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; } .pstats b small { font-family: var(--font-body); }
+.pstats span { font-size: 12px; color: var(--muted); }
+.pstats span small { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.pseg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface2); padding: 3px; border-radius: 10px; }
+.pseg button { border: 0; background: transparent; padding: 7px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.pseg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+.pchart { width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: block; }
+.pchart .pg { stroke: var(--line); stroke-width: 1; } .pchart .py, .pchart .px { fill: var(--muted); font-size: 10px; font-family: var(--font-body); } .pchart .py { text-anchor: end; }
+.pchart .pl { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.pchart .pd { fill: var(--surface); stroke: var(--accent); stroke-width: 2; } .pchart .pdl { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.pchart .pv { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: var(--font-body); }
+.pcard { display: flex; flex-direction: column; gap: 8px; }
+.sin .hl { background: transparent; }
 </style>
 </head>
 <body>
@@ -338,7 +364,7 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
 <div class="sheet" id="sheet" hidden>
   <div class="sin">
     <div class="shd"><h2>Allenamento</h2><button type="button" class="menu" id="closeSheet" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="tabs"><button type="button" class="tab" data-tab="list" aria-pressed="true">Esercizi</button><button type="button" class="tab" data-tab="hist" aria-pressed="false">Storico</button><button type="button" class="tab" data-tab="diet" aria-pressed="false">Dieta</button></div>
+    <div class="tabs"><button type="button" class="tab" data-tab="list" aria-pressed="true">Esercizi</button><button type="button" class="tab" data-tab="prog" aria-pressed="false">Progressi</button><button type="button" class="tab" data-tab="hist" aria-pressed="false">Storico</button><button type="button" class="tab" data-tab="diet" aria-pressed="false">Dieta</button></div>
     <div id="sheetBody" class="sin" style="gap:8px"></div>
   </div>
 </div>
@@ -415,11 +441,14 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
         { id: 'tri-over', label: 'D2', name: 'Estensioni sopra la testa', range: '10-12', yt: '09gpiVqdpPM' }),
       CARDIO() ] }
   };
-  var DAYKEYS = ['A', 'B', 'C'], DAY = 'A', PLAN = DAYS.A.plan, EXMAP = {}, ALLEX = [];
+  var DAYKEYS = ['A', 'B', 'C'], DAY = 'A', PLAN = DAYS.A.plan, EXMAP = {}, ALLEX = [], EXDAYS = {};
+  /* IMPORTANTE quando si modifica la scheda: l'id di un esercizio non va mai cambiato (lo storico dei carichi è legato all'id).
+     Se un esercizio viene rinominato o sostituito da uno equivalente, mettere gli id vecchi in "was: ['id-vecchio']". */
   DAYKEYS.forEach(function (d) { DAYS[d].plan.forEach(function (b) { b.ex.forEach(function (e) {
-    e.fields = e.fields || ['kg', 'reps']; e.block = b;
+    e.fields = e.fields || ['kg', 'reps']; e.block = b; e.day = d;
     if (!EXMAP[e.id]) ALLEX.push(e);
     EXMAP[e.id] = e;
+    (EXDAYS[e.id] = EXDAYS[e.id] || {})[d] = 1;
   }); }); });
   function setDay(d) { DAY = DAYS[d] ? d : 'A'; PLAN = DAYS[DAY].plan; }
   function suggestDay() {
@@ -457,13 +486,41 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
   var cur = { b: 0, i: 0, k: 0 };
 
   function loadLocal() { try { var r = JSON.parse(localStorage.getItem(LS) || 'null'); if (r) { state.sessions = r.sessions || {}; state.notes = r.notes || {}; state.clips = r.clips || {}; } } catch (e) {} }
-  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify({ sessions: state.sessions, notes: state.notes, clips: state.clips, })); } catch (e) {} }
+  /* Salvataggio a prova di sincronizzazione: la pagina principale può aver scritto nel frattempo i dati arrivati
+     dall'altro dispositivo (o dopo un aggiornamento della scheda). Prima di salvare rilegge quello che c'è:
+     tiene i suoi giorni modificati (dirty) e prende tutti gli altri dal salvato, così non cancella mai allenamenti. */
+  var dirty = {};
+  function adoptLocal() {
+    var r = null; try { r = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+    if (!r) return false;
+    var ch = false, ss = r.sessions || {};
+    Object.keys(ss).forEach(function (d) { if (!dirty[d] && JSON.stringify(ss[d]) !== JSON.stringify(state.sessions[d])) { state.sessions[d] = ss[d]; ch = true; } });
+    if (!state.notesTouched && r.notes) state.notes = r.notes;
+    if (!state.clipsTouched && r.clips) state.clips = r.clips;
+    return ch;
+  }
+  function saveLocal() {
+    try {
+      adoptLocal();
+      var names = {}, multi = {}; ALLEX.forEach(function (e) { if (!e.block.warm && e.fields[0] === 'kg') { names[e.id] = e.name; if (multiDay(e)) multi[e.id] = 1; } });
+      localStorage.setItem(LS, JSON.stringify({ sessions: state.sessions, notes: state.notes, clips: state.clips, names: names, multi: multi }));
+    } catch (e) {}
+  }
   function sess() { return state.sessions[TODAY] || (state.sessions[TODAY] = { date: TODAY, sets: {} }); }
   function rows(e) { var s = sess(), a = s.sets[e.id] || (s.sets[e.id] = []); while (a.length < e.block.sets) a.push({}); return a; }
+  function anyDone(r) { return Array.isArray(r) && r.some(function (x) { return x && x.done; }); }
+  function idsOf(e) { return [e.id].concat(e.was || []); }
+  function doneRowsIn(s, e) { var ids = idsOf(e), S = (s && s.sets) || {}; for (var k = 0; k < ids.length; k++) if (anyDone(S[ids[k]])) return S[ids[k]]; return null; }
+  /* ultima volta che l'hai fatto: se l'esercizio è in più giorni (es. iperestensioni A e B) prende prima lo stesso giorno */
   function lastDone(e) {
-    var ds = Object.keys(state.sessions).filter(function (d) { return d < TODAY; }).sort().reverse();
-    for (var j = 0; j < ds.length; j++) { var r = (state.sessions[ds[j]].sets || {})[e.id]; if (r && r.some(function (x) { return x && x.done; })) return r; }
-    return null;
+    var ds = Object.keys(state.sessions).filter(function (d) { return d < TODAY; }).sort().reverse(), any = null;
+    var multi = Object.keys(EXDAYS[e.id] || {}).length > 1;
+    for (var j = 0; j < ds.length; j++) {
+      var s = state.sessions[ds[j]], r = doneRowsIn(s, e); if (!r) continue;
+      if (!multi || s.day === DAY) return r;
+      if (!any) any = r;
+    }
+    return any;
   }
   function setTxt(e, r) { if (!r) return ''; if (e.fields[0] === 'min') return (r.min || '–') + ' min'; if (e.fields.length === 1) return (r.reps || '–') + ' rip'; return (r.kg || '–') + '×' + (r.reps || '–'); }
   function doneTxt(e, rs) { return (rs || []).filter(function (r) { return r && r.done; }).map(function (r) { return setTxt(e, r); }).join(' · '); }
@@ -487,7 +544,7 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
   var STAT = { saving: '· salvataggio…', saved: '· salvato', local: (window.parent !== window ? '' : '· salvato sul telefono'), error: '· non salvato', slow: '· offline, copia locale' };
   function setStatus(k) { var el = $('#stat'); el.dataset.s = k; el.textContent = STAT[k] || ''; }
   function queue(key) {
-    if (key === 's') sess().day = DAY;
+    if (key === 's') { sess().day = DAY; dirty[TODAY] = 1; }
     saveLocal(); setStatus(store.mode === 'db' ? 'saving' : 'local');
     clearTimeout(pend[key]); pend[key] = setTimeout(function () { delete pend[key]; flush(key); }, 500);
   }
@@ -696,6 +753,7 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
       (b.cue ? '<p class="icue">' + esc(b.cue) + '</p>' : '') +
       muscleHTML(e) +
       (last && !b.warm ? '<p class="last">Ultima volta: <b>' + esc(doneTxt(e, last)) + '</b></p>' : '') +
+      (!b.warm && e.fields[0] === 'kg' && progressOf(e, DAY).length ? '<div class="pcard">' + progDetail(e, true, DAY) + '</div>' : '') +
       '<a class="big-link yt" href="' + yt + '" target="_blank" rel="noopener">▶ Video su YouTube</a>' +
       (!b.warm ? '<label class="nlab" for="note">Note · regolazioni macchina, sensazioni</label><textarea id="note" class="ntext" placeholder="Es. sedile al 4, presa larga…"></textarea>' : '');
     var ta = $('#note'); if (ta) ta.value = state.notes[e.id] || '';
@@ -818,12 +876,95 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
     return h;
   }
 
+  /* ---------- progressi per singolo esercizio ---------- */
+  function it(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+  function multiDay(e) { return Object.keys(EXDAYS[e.id] || {}).length > 1; }
+  function shortDate(d) { try { return new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }); } catch (e) { return d; } }
+  /* una voce per ogni allenamento in cui hai fatto l'esercizio: carico massimo, serie migliore, massimale stimato */
+  /* se l'esercizio è in più giorni (es. iperestensioni pesanti il martedì, leggere il giovedì) lo storico è separato per giorno */
+  function progressOf(e, day) {
+    var out = [], only = day && multiDay(e) ? day : '';
+    Object.keys(state.sessions).sort().forEach(function (d) {
+      if (d > TODAY) return;
+      var s = state.sessions[d]; if (only && s.day && s.day !== only) return;
+      var r = doneRowsIn(s, e); if (!r) return;
+      var done = r.filter(function (x) { return x && x.done; }), best = null, e1 = 0;
+      done.forEach(function (x) {
+        var kg = parseNum(x.kg), rp = parseNum(x.reps);
+        if (!best || kg > best.kg || (kg === best.kg && rp > best.reps)) best = { kg: kg, reps: rp };
+        if (kg && rp && rp <= 15 && !/metri/.test(e.name)) e1 = Math.max(e1, kg * (1 + rp / 30));
+      });
+      if (!best || !best.kg) return;
+      out.push({ d: d, day: s.day || '', kg: best.kg, reps: best.reps, e1: e1, sets: done });
+    });
+    return out;
+  }
+  function spark(P) {
+    if (P.length < 2) return '<svg class="spark" viewBox="0 0 80 28" aria-hidden="true"></svg>';
+    var v = P.slice(-10).map(function (p) { return p.kg; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), sp = Math.max(hi - lo, 2.5);
+    var pts = v.map(function (x, k) { return (3 + k * 74 / (v.length - 1)).toFixed(1) + ',' + (24 - (x - lo) / sp * 20).toFixed(1); });
+    return '<svg class="spark" viewBox="0 0 80 28" aria-hidden="true"><polyline points="' + pts.join(' ') + '"/><circle cx="' + pts[pts.length - 1].split(',')[0] + '" cy="' + pts[pts.length - 1].split(',')[1] + '" r="2.6"/></svg>';
+  }
+  function deltaHTML(d) { return Math.abs(d) < 0.05 ? '<small class="dz">=</small>' : '<small class="' + (d > 0 ? 'dup' : 'ddn') + '">' + (d > 0 ? '+' : '−') + it(Math.abs(d)) + ' kg</small>'; }
+  var progSel = null, progMetric = 'kg';
+  function progChart(e, P, metric) {
+    var V = P.map(function (p) { return metric === 'e1' ? p.e1 : p.kg; }), Q = P.filter(function (p, k) { return V[k] > 0; }); V = V.filter(function (x) { return x > 0; });
+    if (Q.length < 2) return '<p class="pnote">Il grafico compare dal secondo allenamento con questo esercizio.</p>';
+    if (Q.length > 16) { Q = Q.slice(-16); V = V.slice(-16); }
+    var lo = Math.min.apply(null, V), hi = Math.max.apply(null, V), st = hi - lo > 40 ? 10 : hi - lo > 15 ? 5 : 2.5;
+    lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; if (hi === lo) { hi += st; lo = Math.max(0, lo - st); }
+    var W = 320, H = 170, L = 38, R = 12, T = 18, B = 26, x = function (k) { return L + k * (W - L - R) / (Q.length - 1); }, y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var g = '', n = Math.round((hi - lo) / st), every = n > 5 ? Math.ceil(n / 5) : 1;
+    for (var j = 0; j <= n; j += every) { var v = lo + j * st; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" class="pg"/><text x="' + (L - 6) + '" y="' + (y(v) + 4).toFixed(1) + '" class="py">' + it(v) + '</text>'; }
+    var line = V.map(function (v, k) { return x(k).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+    var dots = V.map(function (v, k) { return '<circle cx="' + x(k).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (k === V.length - 1 ? 4.5 : 3.2) + '" class="' + (k === V.length - 1 ? 'pdl' : 'pd') + '"><title>' + shortDate(Q[k].d) + ': ' + it(v) + ' kg</title></circle>'; }).join('');
+    var lv = V[V.length - 1], lx = x(V.length - 1), ly = y(lv);
+    return '<svg class="pchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(e.name) + ': da ' + it(V[0]) + ' a ' + it(lv) + ' kg">' + g +
+      '<polyline points="' + line + '" class="pl"/>' + dots +
+      '<text x="' + Math.min(lx, W - R).toFixed(1) + '" y="' + Math.max(12, ly - 9).toFixed(1) + '" class="pv" text-anchor="end">' + it(lv) + ' kg</text>' +
+      '<text x="' + L + '" y="' + (H - 6) + '" class="px">' + shortDate(Q[0].d) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" class="px" text-anchor="end">' + shortDate(Q[Q.length - 1].d) + '</text></svg>';
+  }
+  function progDetail(e, compact, day) {
+    var P = progressOf(e, day); if (!P.length) return '<div class="empty">Ancora nessuna serie registrata per questo esercizio.</div>';
+    var first = P[0], last = P[P.length - 1], rec = P.reduce(function (a, p) { return p.kg > a.kg ? p : a; }, P[0]), e1 = P.filter(function (p) { return p.e1; });
+    var h = '<div class="pstats"><div><small>Primo</small><b>' + it(first.kg) + ' kg</b><span>' + shortDate(first.d) + '</span></div>' +
+      '<div><small>Ultimo</small><b>' + it(last.kg) + ' kg</b><span>' + (P.length > 1 ? deltaHTML(last.kg - first.kg) + ' · ' : '') + it(last.kg) + ' × ' + (last.reps || '–') + '</span></div>' +
+      '<div><small>Record</small><b>' + it(rec.kg) + ' kg</b><span>' + shortDate(rec.d) + '</span></div></div>';
+    if (e1.length && !compact) h += '<div class="pseg" role="group" aria-label="Cosa mostra il grafico"><button type="button" data-pm="kg" aria-pressed="' + (progMetric === 'kg') + '">Carico massimo</button><button type="button" data-pm="e1" aria-pressed="' + (progMetric === 'e1') + '">Massimale stimato</button></div>';
+    h += progChart(e, P, compact || !e1.length ? 'kg' : progMetric);
+    if (!compact && e1.length && progMetric === 'e1') h += '<p class="pnote">Massimale stimato (1RM) con la formula di Epley sulla serie migliore: tiene conto anche delle ripetizioni, quindi sale pure quando fai più ripetizioni con lo stesso peso.</p>';
+    if (!compact) h += '<h3 class="ph">Tutti gli allenamenti</h3>' + P.slice().reverse().map(function (p) {
+      return '<div class="hl"><b>' + esc(longDate(p.d)) + (p.day ? ' · Giorno ' + esc(p.day) : '') + '</b><span>' + esc(doneTxt(e, p.sets)) + '</span></div>';
+    }).join('');
+    return h;
+  }
+  function progListHTML() {
+    var any = false, h = '<p class="pnote">Il carico più alto di ogni allenamento, esercizio per esercizio. Tocca un esercizio per il grafico e lo storico.</p>';
+    DAYKEYS.forEach(function (d) {
+      var items = []; DAYS[d].plan.forEach(function (b) { if (!b.warm) b.ex.forEach(function (e) { if (e.fields[0] === 'kg') items.push(e); }); });
+      if (!items.length) return;
+      h += '<h3 class="ph">' + esc(DAYS[d].name) + ' · ' + esc(DAYS[d].sub) + '</h3>';
+      items.forEach(function (e) {
+        var P = progressOf(e, d), last = P[P.length - 1];
+        if (P.length) any = true;
+        h += '<button type="button" class="pli" data-pe="' + esc(e.id) + '" data-pd="' + d + '"><span class="pn"><b>' + esc(e.name) + '</b><small>' + (P.length ? P.length + (P.length === 1 ? ' allenamento' : ' allenamenti') + ' · ultimo ' + shortDate(last.d) : 'ancora da fare') + '</small></span>' + spark(P) +
+          '<span class="pr">' + (last ? '<b>' + it(last.kg) + ' kg</b>' + (P.length > 1 ? deltaHTML(last.kg - P[0].kg) : '<small class="dz">primo</small>') : '<small class="dz">—</small>') + '</span></button>';
+      });
+    });
+    return any ? h : '<div class="empty">Ancora nessuna serie con i carichi. Dopo il primo allenamento qui vedi come salgono i chili di ogni esercizio.</div>' + h;
+  }
+
   /* ---------- elenco e storico ---------- */
   var sheetTab = 'list';
   function renderSheet() {
     var body = $('#sheetBody');
     document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.tab === sheetTab)); });
     if (sheetTab === 'diet') { body.innerHTML = dietHTML(); return; }
+    if (sheetTab === 'prog') {
+      var pe = progSel && EXMAP[progSel.id];
+      body.innerHTML = pe ? '<button type="button" class="pback" data-pback>‹ Tutti gli esercizi</button><h3 class="ptit">' + esc(pe.name) + '</h3>' + (multiDay(pe) ? '<p class="pnote">' + esc(DAYS[progSel.day].name + ' · ' + DAYS[progSel.day].sub) + ' (l’esercizio è anche in un altro giorno, con carichi diversi)</p>' : '') + progDetail(pe, false, progSel.day) : progListHTML();
+      return;
+    }
     if (sheetTab === 'list') {
       body.innerHTML = PLAN.map(function (b, j) {
         var c = blockCount(b);
@@ -842,8 +983,22 @@ h1 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: elli
   }
   $('#openSheet').addEventListener('click', function () { renderSheet(); $('#sheet').hidden = false; });
   $('#closeSheet').addEventListener('click', function () { $('#sheet').hidden = true; });
-  document.querySelectorAll('.tab').forEach(function (x) { x.addEventListener('click', function () { sheetTab = x.dataset.tab; renderSheet(); }); });
-  $('#sheetBody').addEventListener('click', function (ev) { var t = ev.target.closest('[data-go]'); if (t) { $('#sheet').hidden = true; goBlock(+t.dataset.go); } });
+  document.querySelectorAll('.tab').forEach(function (x) { x.addEventListener('click', function () { sheetTab = x.dataset.tab; if (sheetTab === 'prog') progSel = null; renderSheet(); }); });
+  $('#sheetBody').addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-go]'); if (t) { $('#sheet').hidden = true; goBlock(+t.dataset.go); return; }
+    var p = ev.target.closest('[data-pe]'); if (p) { progSel = { id: p.dataset.pe, day: p.dataset.pd }; renderSheet(); $('#sheet').scrollTop = 0; return; }
+    if (ev.target.closest('[data-pback]')) { progSel = null; renderSheet(); return; }
+    var m = ev.target.closest('[data-pm]'); if (m) { progMetric = m.dataset.pm; renderSheet(); }
+  });
+  /* aperto dalla pagina Progressi della dieta */
+  function openProgress() { sheetTab = 'prog'; progSel = null; $('#info').hidden = true; renderSheet(); $('#sheet').hidden = false; }
+  window.ARME_GYM = { openProgress: openProgress };
+  try { if (localStorage.getItem('gym-open') === 'prog') { localStorage.removeItem('gym-open'); setTimeout(openProgress, 0); } } catch (e) {}
+  /* dati scritti da un altro dispositivo (sincronizzazione) mentre la scheda è aperta */
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== LS) return;
+    if (adoptLocal()) { if (!dirty[TODAY]) { setDay(suggestDay()); cur = firstOpenAll(); } render(); if (!$('#sheet').hidden) renderSheet(); }
+  });
 
   /* ---------- cronometro ---------- */
   var T = { end: 0, total: 0, iv: 0, st: 'idle' }, ac = null, wl = null;
